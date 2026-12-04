@@ -1,0 +1,44 @@
+<!-- @dsCard group="Marque" height=200 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../tokens.css">
+<title>Logo — aperçu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+  body { margin:0; font-family:var(--font); background:var(--surface); color:var(--ink); }
+  .row { display:flex; gap:var(--space-6); align-items:center; padding:var(--space-6); flex-wrap:wrap; }
+  .lockup { display:flex; align-items:center; gap:10px; }
+  .lockup svg { width:44px; height:44px; color:var(--framboise); }
+  .word { font-family:var(--font); font-weight:700; font-size:40px; letter-spacing:-0.02em; line-height:1; color:var(--ink); }
+  .onbrand { background:var(--framboise); border-radius:var(--radius-lg); padding:var(--space-4) var(--space-6); }
+  .onbrand svg, .onbrand .word { color:var(--on-framboise); }
+  .icon { width:96px; height:96px; border-radius:22px; background:linear-gradient(135deg, #ff9a3c 0%, var(--framboise) 55%, #f2402e 100%); display:grid; place-items:center; }
+  .icon svg { width:61px; height:61px; color:var(--on-framboise); transform:translateY(3px); }
+  .icon .pt { fill:var(--soleil); }
+  .cap { font-family:var(--font); font-size:14px; line-height:20px; color:var(--ink-muted); margin-top:var(--space-2); text-align:center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <path fill="currentColor" fill-rule="evenodd" d="M24 6h16a18 18 0 0 1 18 18v6a18 18 0 0 1-18 18H26L15.03 56.04Q11 59 12.01 54.1L14 44.5A18 18 0 0 1 6 30v-6A18 18 0 0 1 24 6Zm8 13a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z"/>
+  </symbol>
+</svg>
+<div class="row">
+  <div>
+    <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">escale</span></div>
+    <div class="cap">Principal, sur fond clair</div>
+  </div>
+  <div>
+    <div class="lockup onbrand"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">escale</span></div>
+    <div class="cap">Sur aplat framboise</div>
+  </div>
+  <div>
+    <div class="icon"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#mark"/><circle class="pt" cx="32" cy="27" r="8"/></svg></div>
+    <div class="cap">Icône d'appli</div>
+  </div>
+</div>
+</body>
+</html>

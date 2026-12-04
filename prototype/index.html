@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escale</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=EB+Garamond:wght@400;600&display=swap">
+<style>
+/* VOICE   accueillante, énergique, rassurante : tutoiement, phrases courtes
+   IDEA    une invitation qu'on ouvre : bulles de conversation et pastilles en aplat
+   PICTURE motif de pastilles de marque (onboarding, écrans vides), avatars ronds
+   COLOUR+TYPE tokens Escale v1 (tomate, soleil, menthe sur crème/prune) ; Lora, EB Garamond, Georgia, Helvetica
+   LAYOUT  appli mobile une colonne, barre d'onglets en bas, centrée sur grand écran */
+
+/* ---- Tokens Escale (tokens.css v1) ---- */
+:root, [data-theme="light"] {
+  --surface:#fff7ee; --surface-raised:#ffffff; --ink:#1b1230; --ink-muted:#5b5170; --line:#eadfd2;
+  --tomate:#ff5a36; --on-tomate:#1b1230; --tomate-text:#c93a18; --tomate-soft:#ffe1d8;
+  --soleil:#ffc93c; --menthe:#19c39b; --menthe-text:#0e7c63; --danger:#b3261e; --focus-ring:#1b1230;
+  color-scheme:light;
+}
+[data-theme="dark"] {
+  --surface:#17102a; --surface-raised:#221a38; --ink:#fff4e8; --ink-muted:#b9afcb; --line:#3a3054;
+  --tomate:#ff6b4a; --on-tomate:#1b1230; --tomate-text:#ff8466; --tomate-soft:#4a2120;
+  --soleil:#ffc93c; --menthe:#2dd4a7; --menthe-text:#2dd4a7; --danger:#ff8a80; --focus-ring:#ffc93c;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --surface:#17102a; --surface-raised:#221a38; --ink:#fff4e8; --ink-muted:#b9afcb; --line:#3a3054;
+    --tomate:#ff6b4a; --tomate-text:#ff8466; --tomate-soft:#4a2120;
+    --menthe:#2dd4a7; --menthe-text:#2dd4a7; --danger:#ff8a80; --focus-ring:#ffc93c; color-scheme:dark;
+  }
+}
+:root {
+  --space-1:4px; --space-2:8px; --space-4:16px; --space-6:24px; --space-8:32px;
+  --radius-sm:8px; --radius-lg:20px; --radius-full:999px;
+  --font-titres:"Lora", Georgia, serif;
+  --font-texte:"EB Garamond", Garamond, Georgia, serif;
+  --font-legende:Georgia, "Times New Roman", serif;
+  --font-etiquette:"Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.display { font-family:var(--font-titres); font-size:clamp(44px,14vw,56px); line-height:1.07; font-weight:700; letter-spacing:-0.02em; }
+.h1 { font-family:var(--font-titres); font-size:36px; line-height:42px; font-weight:700; letter-spacing:-0.01em; }
+.h2 { font-family:var(--font-titres); font-size:24px; line-height:30px; font-weight:700; }
+.body { font-family:var(--font-texte); font-size:18px; line-height:26px; font-weight:400; }
+.body-strong { font-family:var(--font-texte); font-size:18px; line-height:26px; font-weight:600; }
+.small { font-family:var(--font-legende); font-size:14px; line-height:20px; }
+.label { font-family:var(--font-etiquette); font-size:12px; line-height:16px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; }
+
+/* ---- Base ---- */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--surface);color:var(--ink);font-family:var(--font-texte);font-size:18px;line-height:26px;overflow-x:clip}
+h1,h2,h3,p{margin:0;text-wrap:balance}
+.muted{color:var(--ink-muted)}
+#app{max-width:460px;margin:0 auto;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;background:var(--surface);border-inline:1px solid var(--line)}
+main{overflow-y:auto;padding:var(--space-6) var(--space-4) var(--space-8);scroll-behavior:smooth}
+.stack{display:grid;gap:var(--space-6)}
+.top{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-4);min-height:60px;border-bottom:1px solid var(--line)}
+.top .grow{flex:1}
+.top h1{font-family:var(--font-titres);font-size:20px;line-height:26px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.iconbtn{width:44px;height:44px;border-radius:var(--radius-full);border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* ---- Logo ---- */
+.lockup{display:flex;align-items:center;gap:8px}
+.lockup svg{width:32px;height:32px;color:var(--tomate)}
+.word{font-family:var(--font-titres);font-weight:700;font-size:26px;letter-spacing:-0.02em;line-height:1;color:var(--ink)}
+
+/* ---- Bouton (es-btn) ---- */
+.es-btn{font-family:var(--font-etiquette);font-size:16px;font-weight:700;min-height:48px;padding:0 var(--space-6);border-radius:var(--radius-full);border:2px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);text-decoration:none}
+.es-btn-primary{background:var(--tomate);color:var(--on-tomate)}
+.es-btn-secondary{background:var(--surface-raised);color:var(--ink);border-color:var(--ink)}
+.es-btn-parrain{background:var(--menthe);color:var(--on-tomate)}
+.es-btn-ghost{background:transparent;color:var(--tomate-text);padding:0 var(--space-4)}
+.es-btn.block{width:100%}
+.es-btn .ico{width:20px;height:20px}
+
+/* ---- Pastille (es-chip) ---- */
+.es-chip{font-family:var(--font-etiquette);font-size:15px;font-weight:600;min-height:44px;padding:var(--space-2) var(--space-4);border-radius:var(--radius-full);border:2px solid var(--line);background:var(--surface-raised);color:var(--ink);display:inline-flex;align-items:center;gap:var(--space-1);cursor:pointer}
+.es-chip[aria-pressed="true"]{background:var(--tomate-soft);border-color:var(--tomate)}
+.es-chip .tick{display:none;width:16px;height:16px}
+.es-chip[aria-pressed="true"] .tick{display:block}
+.es-chip.ro{cursor:default}
+.chips{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.cat{display:grid;gap:var(--space-2)}
+.cat .label{color:var(--ink-muted)}
+
+/* ---- Cartes, listes ---- */
+.card{background:var(--surface-raised);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-2);border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:var(--space-4)}
+.row .grow{flex:1}
+button.card{font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.av{width:56px;height:56px;border-radius:var(--radius-full);display:grid;place-items:center;font-family:var(--font-titres);font-weight:700;font-size:22px;color:var(--on-tomate);flex:none}
+.av.lg{width:96px;height:96px;font-size:38px}
+.av.p{box-shadow:0 0 0 3px var(--surface-raised),0 0 0 6px var(--menthe)}
+.av.c0{background:var(--soleil)}.av.c1{background:var(--tomate)}.av.c2{background:var(--tomate-soft);color:var(--ink)}.av.c3{background:var(--menthe)}
+.verif{display:inline-flex;align-items:center;gap:var(--space-1);color:var(--menthe-text);font-family:var(--font-etiquette);font-size:14px;font-weight:700}
+.verif .ico{width:18px;height:18px}
+.badge{display:inline-block;background:var(--soleil);color:var(--on-tomate);border-radius:var(--radius-full);padding:2px 10px}
+.meta{display:flex;gap:var(--space-4);flex-wrap:wrap;color:var(--ink-muted)}
+.meta span{display:inline-flex;align-items:center;gap:var(--space-1);white-space:nowrap}
+.meta .ico{width:18px;height:18px}
+.hero{background:var(--tomate);color:var(--on-tomate);border-radius:var(--radius-lg);padding:var(--space-6) var(--space-4) var(--space-4);display:grid;gap:var(--space-4);position:relative;overflow:hidden}
+.hero p,.hero h2{position:relative;max-width:78%}
+.hero .es-btn-secondary{position:relative;justify-self:start;border-color:var(--on-tomate);background:var(--surface-raised);color:var(--ink)}
+.hero svg.dots{position:absolute;right:-18px;top:-18px;width:120px;height:120px}
+.ok{background:var(--menthe);color:var(--on-tomate);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-1)}
+.ok .label{display:flex;align-items:center;gap:var(--space-1)}
+.joined{color:var(--menthe-text);font-family:var(--font-etiquette);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:var(--space-1)}
+.note{color:var(--ink-muted);text-align:center}
+
+/* ---- Onboarding ---- */
+.ob{display:grid;gap:var(--space-6);padding-top:var(--space-4)}
+.ob .art{width:100%;height:auto;display:block}
+.field{display:grid;gap:var(--space-2)}
+.field label{font-family:var(--font-etiquette);font-weight:700;font-size:15px}
+input[type=text],textarea{font:inherit;font-size:18px;color:var(--ink);background:var(--surface-raised);border:2px solid var(--ink-muted);border-radius:var(--radius-sm);min-height:48px;padding:var(--space-2) 12px;width:100%}
+.cities{display:grid;gap:var(--space-2)}
+.city{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);min-height:56px;padding:var(--space-2) var(--space-4);border-radius:var(--radius-lg);border:2px solid var(--line);background:var(--surface-raised);font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.city[aria-pressed="true"]{border-color:var(--tomate);background:var(--tomate-soft)}
+.city .tick{width:20px;height:20px;visibility:hidden}
+.city[aria-pressed="true"] .tick{visibility:visible}
+.err{color:var(--danger);font-family:var(--font-legende);font-size:14px}
+.steps{display:flex;gap:6px}
+.steps i{width:24px;height:8px;border-radius:var(--radius-full);background:var(--line)}
+.steps i.on{background:var(--tomate)}
+.foot{display:grid;gap:var(--space-2);padding:var(--space-4);border-top:1px solid var(--line);background:var(--surface)}
+
+/* ---- Nav ---- */
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--surface-raised);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;min-height:60px;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--ink-muted);cursor:pointer;font-family:var(--font-etiquette);font-size:12px;font-weight:700;position:relative}
+nav.tabs button[aria-current="page"]{color:var(--ink)}
+nav.tabs button[aria-current="page"] .ico{fill:currentColor}
+nav.tabs .dot{position:absolute;top:8px;left:calc(50% + 6px);min-width:18px;height:18px;border-radius:var(--radius-full);background:var(--tomate);color:var(--on-tomate);font-size:11px;line-height:18px;padding:0 5px}
+
+/* ---- Messages ---- */
+.chat{display:grid;gap:var(--space-2);align-content:end;min-height:100%}
+.bub{max-width:82%;padding:10px var(--space-4);border-radius:var(--radius-lg)}
+.bub.in{background:var(--tomate-soft);justify-self:start;border-bottom-left-radius:6px}
+.bub.out{background:var(--surface-raised);border:1px solid var(--line);justify-self:end;border-bottom-right-radius:6px}
+.bub .small{display:block;color:var(--ink-muted);margin-top:2px}
+.day{justify-self:center;color:var(--ink-muted);margin:var(--space-2) 0}
+.prop{justify-self:stretch;background:var(--surface-raised);border:2px solid var(--menthe);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-2)}
+.composer{display:flex;gap:var(--space-2);padding:var(--space-2) var(--space-4);border-top:1px solid var(--line);background:var(--surface);align-items:flex-end}
+.composer textarea{resize:none;min-height:48px;max-height:120px;border-radius:24px;padding:10px var(--space-4)}
+.send{width:48px;height:48px;border-radius:var(--radius-full);border:0;background:var(--tomate);color:var(--on-tomate);display:grid;place-items:center;cursor:pointer;flex:none}
+.typing{color:var(--ink-muted)}
+.empty{display:grid;gap:var(--space-4);justify-items:center;text-align:center;padding:var(--space-8) 0}
+.empty svg{width:180px;height:auto}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.toast{white-space:nowrap;position:fixed;left:50%;top:72px;transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px var(--space-4);border-radius:var(--radius-full);font-family:var(--font-etiquette);font-size:15px;font-weight:700;max-width:90vw;z-index:9}
+@media (prefers-reduced-motion:no-preference){
+  .fresh{animation:pop .22s ease-out}
+  @keyframes pop{from{transform:translateY(6px) scale(.97);opacity:0}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M24 6h16a18 18 0 0 1 18 18v6a18 18 0 0 1-18 18H26L15.03 56.04Q11 59 12.01 54.1L14 44.5A18 18 0 0 1 6 30v-6A18 18 0 0 1 24 6Zm8 13a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z"/></symbol>
+</svg>
+<div id="app" aria-live="polite"><main><p class="body">Chargement d'Escale…</p></main></div>
+<script>
+{
+/* ---------- Données d'exemple ---------- */
+const CITIES = [
+  {id:'angers', name:'Angers', open:true, note:'Ville test'},
+  {id:'lyon', name:'Lyon', open:true, note:''},
+  {id:'paris', name:'Paris', open:true, note:'10e, 11e et 20e'},
+  {id:'nantes', name:'Nantes', open:false},
+  {id:'bordeaux', name:'Bordeaux', open:false},
+  {id:'lille', name:'Lille', open:false},
+];
+const GOUTS = {
+  'Musique': ['Électro','Jazz','Rap français','Indie','Concerts live'],
+  'Art': ['Poterie','Expos','Photo','Dessin'],
+  'Sport': ['Course à pied','Escalade','Vélo','Yoga','Foot'],
+  'Sorties': ['Apéros','Jeux de société','Brunchs','Cinéma','Marchés'],
+  'Animaux': ['Chiens','Chats'],
+};
+const PARRAINS = [
+  {id:'tom', city:'angers', name:'Tom', age:29, since:6, c:0, gouts:['Poterie','Concerts live','Vélo','Brunchs'], bio:"Tom vit à Angers depuis 6 ans. Il adore la poterie et les concerts au Chabada.", spot:"le Chabada", reply:"Salut ! Bienvenue à Angers. Tu es arrivé·e quand ?", meet:{when:'Samedi à 15h', where:'Café des Bords de Maine'}},
+  {id:'ines', city:'angers', name:'Inès', age:26, since:4, c:1, gouts:['Escalade','Jeux de société','Indie','Chats'], bio:"Inès est arrivée de Lille il y a 4 ans. Elle connaît tous les bars à jeux du centre.", spot:"la place du Ralliement", reply:"Hello ! Je me souviens de mes premières semaines ici. On s'organise un truc ?", meet:{when:'Jeudi à 19h', where:'Bar à jeux, rue Saint-Laud'}},
+  {id:'karim', city:'angers', name:'Karim', age:33, since:9, c:3, gouts:['Course à pied','Rap français','Marchés','Chiens'], bio:"Karim court tous les dimanches au lac de Maine. Son chien Pixel vient toujours.", spot:"le lac de Maine", reply:"Yo ! Tu cours ? On fait le tour du lac dimanche matin.", meet:{when:'Dimanche à 10h', where:'Lac de Maine, côté plage'}},
+  {id:'margaux', city:'angers', name:'Margaux', age:24, since:3, c:2, gouts:['Expos','Photo','Brunchs','Yoga'], bio:"Margaux bosse au musée des Beaux-Arts. Elle a toujours une expo à conseiller.", spot:"le musée des Beaux-Arts", reply:"Coucou ! Tu aimes les expos ? Il y en a une super en ce moment.", meet:{when:'Mercredi à 18h', where:'Musée des Beaux-Arts'}},
+  {id:'lucas', city:'lyon', name:'Lucas', age:31, since:8, c:1, gouts:['Escalade','Jazz','Vélo','Apéros'], bio:"Lucas habite les pentes de la Croix-Rousse depuis 8 ans. Il grimpe trois fois par semaine.", spot:"la Croix-Rousse", reply:"Salut ! Lyon va te plaire. Tu grimpes ?", meet:{when:'Samedi à 11h', where:'Marché de la Croix-Rousse'}},
+  {id:'chloe', city:'lyon', name:'Chloé', age:27, since:5, c:0, gouts:['Électro','Brunchs','Cinéma','Chats'], bio:"Chloé connaît les meilleurs brunchs de la Guillotière et les soirées des Nuits sonores.", spot:"la Guillotière", reply:"Hello ! Tu as déjà testé un brunch à la Guillotière ?", meet:{when:'Dimanche à 11h', where:'Place Mazagran'}},
+  {id:'samir', city:'lyon', name:'Samir', age:30, since:7, c:3, gouts:['Foot','Rap français','Jeux de société','Marchés'], bio:"Samir organise un five tous les mardis à Gerland. Il manque toujours quelqu'un.", spot:"Gerland", reply:"Salut ! Tu joues au foot ? Mardi on est 9, il nous en manque un.", meet:{when:'Mardi à 19h30', where:'Five de Gerland'}},
+  {id:'jeanne', city:'paris', name:'Jeanne', age:28, since:6, c:2, gouts:['Expos','Indie','Vélo','Brunchs'], bio:"Jeanne vit le long du canal Saint-Martin. Elle fait tout à vélo.", spot:"le canal Saint-Martin", reply:"Salut ! Bienvenue à Paris. Tu habites quel coin ?", meet:{when:'Samedi à 16h', where:'Canal Saint-Martin, écluse des Récollets'}},
+  {id:'nathan', city:'paris', name:'Nathan', age:32, since:10, c:1, gouts:['Jazz','Concerts live','Apéros','Chiens'], bio:"Nathan connaît tous les clubs de jazz du 11e. Il sort son chien Biscotte chaque soir.", spot:"Oberkampf", reply:"Hello ! Tu aimes le jazz ? Il y a une jam jeudi.", meet:{when:'Jeudi à 21h', where:'Jam session, rue Oberkampf'}},
+  {id:'awa', city:'paris', name:'Awa', age:25, since:4, c:0, gouts:['Yoga','Photo','Marchés','Cinéma'], bio:"Awa photographie Belleville depuis 4 ans. Elle adore le marché du mardi.", spot:"Belleville", reply:"Coucou ! On fait un tour au parc de Belleville ?", meet:{when:'Mardi à 18h', where:'Parc de Belleville, en haut'}},
+];
+const EVENTS = {
+  angers:[
+    {id:'e1', title:'Apéro au bord de la Maine', when:'Ce soir, 19h', where:'Quai Ligny', host:'tom', n:8, isNew:true},
+    {id:'e2', title:'Soirée jeux de société', when:'Jeudi, 19h30', where:'Rue Saint-Laud', host:'ines', n:6},
+    {id:'e3', title:'Footing au lac de Maine', when:'Dimanche, 10h', where:'Lac de Maine', host:'karim', n:5},
+  ],
+  lyon:[
+    {id:'e4', title:'Apéro sur les pentes', when:'Ce soir, 19h', where:'Jardin des Chartreux', host:'lucas', n:9, isNew:true},
+    {id:'e5', title:'Brunch à la Guillotière', when:'Dimanche, 11h', where:'Place Mazagran', host:'chloe', n:5},
+  ],
+  paris:[
+    {id:'e6', title:'Pique-nique au canal', when:'Ce soir, 19h', where:'Quai de Valmy', host:'jeanne', n:10, isNew:true},
+    {id:'e7', title:'Jam jazz', when:'Jeudi, 21h', where:'Oberkampf', host:'nathan', n:7},
+  ],
+};
+
+/* ---------- État ---------- */
+const KEY = 'escale-v1';
+const fresh = () => ({step:0, name:'', city:'', waitCity:'', gouts:[], tab:'accueil', view:null, convos:{}, unread:{}, joined:[], meeting:null, parrainMode:false});
+let S = fresh();
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s === 'object') S = Object.assign(fresh(), s); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+let typing = null, toastT = null, err = '';
+
+/* ---------- Utilitaires ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P = {
+  home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  msg:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  user:'<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+  check:'<path d="M5 12l5 5L20 7"/>',
+  verif:'<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+  group:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/>',
+};
+const ico = (n, extra='') => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" ${extra}>${P[n]}</svg>`;
+const tick = `<svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>`;
+const city = () => CITIES.find(c => c.id === S.city);
+const parrain = id => PARRAINS.find(p => p.id === id);
+const myParrains = () => PARRAINS.filter(p => p.city === S.city)
+  .map(p => ({...p, common:p.gouts.filter(g => S.gouts.includes(g))}))
+  .sort((a,b) => b.common.length - a.common.length);
+const av = (p, lg) => `<span class="av c${p.c}${lg?' lg':''} p" aria-hidden="true">${esc(p.name[0])}</span>`;
+const verif = `<span class="verif">${ico('verif')}Parrain vérifié</span>`;
+const now = () => new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+const pattern = (cls) => `<svg class="${cls}" viewBox="0 0 320 220" aria-hidden="true">
+  <rect x="16" y="-20" width="112" height="170" rx="20" fill="var(--tomate)"/>
+  <rect x="16" y="166" width="112" height="36" rx="18" fill="var(--tomate-soft)"/>
+  <circle cx="196" cy="70" r="52" fill="var(--soleil)"/>
+  <rect x="144" y="150" width="112" height="40" rx="20" fill="var(--menthe)"/>
+  <rect x="264" y="20" width="100" height="220" rx="20" fill="var(--ink)"/>
+  ${[0,1,2].map(i=>`<circle cx="${40+i*24}" cy="124" r="5" fill="var(--surface)"/>`).join('')}
+  ${[0,1,2,3,4].map(r=>[0,1].slice(0, r<2?2:1).map(c=>`<circle cx="${284+c*24}" cy="${48+r*24}" r="5" fill="var(--tomate)"/>`).join('')).join('')}
+</svg>`;
+function toast(msg){ S._toast = msg; clearTimeout(toastT); toastT = setTimeout(()=>{ S._toast=''; render(); }, 2600); }
+
+/* ---------- Écrans ---------- */
+function onboarding(){
+  const steps = `<div class="steps" aria-label="Étape ${S.step+1} sur 3">${[0,1,2].map(i=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div>`;
+  if (S.step === 0) return `
+    <main><div class="ob">
+      <div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">escale</span></div>
+      ${pattern('art')}
+      <h1 class="display">Nouvelle ville, nouvelles têtes.</h1>
+      <p class="body muted">Des parrains qui vivent déjà dans ta ville t'aident à rencontrer du monde. Angers, Lyon et Paris pour commencer.</p>
+    </div></main>
+    <div class="foot"><button class="es-btn es-btn-primary block" data-act="next">Commencer</button></div>`;
+  if (S.step === 1) {
+    const wait = S.waitCity && CITIES.find(c=>c.id===S.waitCity);
+    return `
+    <main><div class="ob">
+      ${steps}
+      <h1 class="h1">Faisons connaissance</h1>
+      <div class="field"><label for="name">Ton prénom</label>
+        <input id="name" type="text" autocomplete="given-name" maxlength="30" value="${esc(S.name)}" placeholder="Léa"></div>
+      <div class="field"><p id="cl" style="font-family:var(--font-etiquette);font-weight:700;font-size:15px">Ta nouvelle ville</p>
+        <div class="cities" role="group" aria-labelledby="cl">
+          ${CITIES.map(c=>`<button class="city" aria-pressed="${S.city===c.id||S.waitCity===c.id}" data-city="${c.id}">
+            <span><span class="body-strong">${c.name}</span><br><span class="small muted">${c.open ? (c.note||'Ouvert') : 'Bientôt'}</span></span><svg class="ico tick" viewBox="0 0 24 24" aria-hidden="true">${P.check}</svg></button>`).join('')}
+        </div></div>
+      ${wait ? `<div class="card"><p class="h2">Escale arrive bientôt à ${wait.name}.</p><p class="body">On te prévient en premier.</p></div>` : ''}
+      ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}
+    </div></main>
+    <div class="foot">
+      ${wait ? `<button class="es-btn es-btn-primary block" data-act="waitlist">M'inscrire sur la liste</button>`
+             : `<button class="es-btn es-btn-primary block" data-act="next">Continuer</button>`}
+      <button class="es-btn es-btn-ghost" data-act="prev">Retour</button>
+    </div>`;
+  }
+  if (S.step === 'wait') return `
+    <main><div class="empty">${pattern('')}
+      <h1 class="h1">C'est noté${S.name?', '+esc(S.name):''} !</h1>
+      <p class="body">Escale arrive bientôt à ${esc(CITIES.find(c=>c.id===S.waitCity)?.name||'')}. On te prévient en premier.</p>
+    </div></main>
+    <div class="foot"><button class="es-btn es-btn-secondary block" data-act="restart">Choisir une autre ville</button></div>`;
+  return `
+    <main><div class="ob">
+      ${steps}
+      <h1 class="h1">Ce qui te fait vibrer</h1>
+      <p class="body muted">Coche au moins trois goûts. On te présente les parrains qui les partagent.</p>
+      ${goutsPicker()}
+      ${err ? `<p class="err" role="alert">${esc(err)}</p>` : ''}
+    </div></main>
+    <div class="foot">
+      <button class="es-btn es-btn-primary block" data-act="finish">Trouver mon parrain</button>
+      <button class="es-btn es-btn-ghost" data-act="prev">Retour</button>
+    </div>`;
+}
+function goutsPicker(){
+  return `<div class="stack">${Object.entries(GOUTS).map(([cat,list])=>`
+    <div class="cat"><p class="label" id="cat-${cat}">${cat}</p>
+    <div class="chips" role="group" aria-labelledby="cat-${cat}">${list.map(g=>`<button class="es-chip" aria-pressed="${S.gouts.includes(g)}" data-gout="${esc(g)}">${tick}${esc(g)}</button>`).join('')}</div></div>`).join('')}</div>`;
+}
+
+function accueil(){
+  const c = city(), ps = myParrains(), m = S.meeting && parrain(S.meeting.id);
+  const evs = EVENTS[S.city] || [];
+  const best = ps[0];
+  const hero = m ? `
+    <div class="ok"><p class="label">${ico('check')}Rencontre confirmée</p>
+      <p class="h2">${esc(S.meeting.when)} avec ${esc(m.name)}</p>
+      <p class="body">${esc(S.meeting.where)}</p></div>`
+    : `<div class="hero"><svg class="dots" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="50" r="40" fill="var(--soleil)"/><circle cx="24" cy="100" r="10" fill="var(--tomate-soft)"/></svg>
+      <h2 class="h2">${ps.length} parrains t'attendent à ${c.name}.</h2>
+      <p class="body">${best ? `${esc(best.name)} partage ${best.common.length} de tes goûts.` : ''}</p>
+      <button class="es-btn es-btn-secondary" data-act="tab" data-tab="parrains">Voir les parrains</button></div>`;
+  return `<main><div class="stack">
+    <div class="row"><div class="grow"><p class="body muted">Salut ${esc(S.name)} !</p><h1 class="h1">${c.name} t'attend.</h1></div></div>
+    ${hero}
+    <section class="stack" style="gap:var(--space-4)"><h2 class="h2">Ce soir à ${c.name}</h2>
+      ${evs.map(e=>{ const h=parrain(e.host), j=S.joined.includes(e.id); return `
+      <article class="card">
+        ${e.isNew?'<span><span class="label badge">Nouveau</span></span>':''}
+        <h3 class="h2">${esc(e.title)}</h3>
+        <div class="meta small"><span>${ico('clock')}${esc(e.when)}</span><span>${ico('pin')}${esc(e.where)}</span><span>${ico('group')}${e.n + (j?1:0)} inscrits</span></div>
+        <p class="small muted">Proposé par ${esc(h.name)}, parrain</p>
+        <div class="row">${j ? `<span class="joined grow">${ico('check')}Tu y vas</span><button class="es-btn es-btn-ghost" data-act="leave" data-ev="${e.id}">Annuler</button>`
+          : `<button class="es-btn es-btn-secondary" data-act="join" data-ev="${e.id}">Je viens</button>`}</div>
+      </article>`}).join('')}
+    </section>
+    <p class="small note">Profils et rencontres d'exemple, pour tester l'appli.</p>
+  </div></main>`;
+}
+
+function parrainsList(){
+  const ps = myParrains();
+  return `<main><div class="stack">
+    <div><h1 class="h1">Tes parrains</h1><p class="body muted">Ils vivent à ${city().name} et ont envie de te faire découvrir leur ville.</p></div>
+    ${ps.map(p=>`<button class="card" data-act="open" data-id="${p.id}">
+      <div class="row">${av(p)}<div class="grow"><p class="h2">${esc(p.name)}, ${p.age} ans</p>${verif}</div></div>
+      <p class="body">${esc(p.bio)}</p>
+      <p class="small muted">${p.common.length ? `${p.common.length} goût${p.common.length>1?'s':''} en commun : ${p.common.map(esc).join(', ')}` : 'Pas encore de goût en commun'}</p>
+    </button>`).join('')}
+    <div class="card"><h2 class="h2">Tu connais déjà bien ${city().name} ?</h2><p class="body">Deviens parrain à ton tour, dans quelques mois.</p>
+      <button class="es-btn es-btn-parrain" data-act="tab" data-tab="profil">Devenir parrain</button></div>
+  </div></main>`;
+}
+
+function parrainDetail(p){
+  const common = p.gouts.filter(g=>S.gouts.includes(g));
+  return `<header class="top"><button class="iconbtn" data-act="back" aria-label="Retour">${ico('back')}</button><h1 class="grow">${esc(p.name)}</h1></header>
+  <main><div class="stack">
+    <div class="stack" style="justify-items:center;text-align:center;gap:var(--space-2)">${av(p,true)}
+      <p class="h1" style="margin-top:var(--space-4)">${esc(p.name)}, ${p.age} ans</p>${verif}
+      <p class="small muted">À ${city().name} depuis ${p.since} ans</p></div>
+    <p class="body">${esc(p.bio)}</p>
+    <div class="cat"><p class="label muted">Ses goûts${common.length?` · ${common.length} en commun`:''}</p>
+      <div class="chips">${p.gouts.map(g=>`<span class="es-chip ro" aria-pressed="${common.includes(g)}">${tick}${esc(g)}${common.includes(g)?'<span class="sr" style="position:absolute;left:-9999px"> (en commun)</span>':''}</span>`).join('')}</div></div>
+    <div class="card"><p class="label muted">Son coin préféré</p><p class="body-strong">${esc(p.spot)}</p></div>
+  </div></main>
+  <div class="foot"><button class="es-btn es-btn-primary block" data-act="chat" data-id="${p.id}">Dire bonjour</button></div>`;
+}
+
+function messagesList(){
+  const ids = Object.keys(S.convos);
+  if (!ids.length) return `<main><div class="empty">${pattern('')}
+    <h1 class="h2">Pas encore de message</h1><p class="body muted">Choisis un parrain et dis-lui bonjour. Il répond souvent dans l'heure.</p>
+    <button class="es-btn es-btn-primary" data-act="tab" data-tab="parrains">Trouver mon parrain</button></div></main>`;
+  return `<main><div class="stack"><h1 class="h1">Messages</h1>
+    ${ids.map(id=>{ const p=parrain(id), msgs=S.convos[id], last=msgs[msgs.length-1]; return `
+    <button class="card" data-act="chat" data-id="${id}"><div class="row">${av(p)}<div class="grow">
+      <p class="body-strong">${esc(p.name)}${S.unread[id]?' <span class="label badge">Nouveau</span>':''}</p>
+      <p class="small muted">${last.type==='prop'?'Propose une rencontre':esc(last.text).slice(0,70)}</p></div>
+      <span class="small muted">${esc(last.t||'')}</span></div></button>`}).join('')}
+  </div></main>`;
+}
+
+const shown = {};
+const seen = id => shown[id] ?? (S.convos[id]||[]).length;
+function chat(p){
+  queueMicrotask(()=>{ shown[p.id] = (S.convos[p.id]||[]).length; });
+  const msgs = S.convos[p.id] || [];
+  return `<header class="top"><button class="iconbtn" data-act="back" aria-label="Retour">${ico('back')}</button>
+    <span class="av c${p.c} p" style="width:40px;height:40px;font-size:16px" aria-hidden="true">${esc(p.name[0])}</span>
+    <div class="grow"><h1>${esc(p.name)}</h1><span class="verif" style="font-size:12px">Parrain vérifié</span></div></header>
+  <main id="scroller"><div class="chat">
+    <p class="small day">Aujourd'hui</p>
+    ${msgs.map((m,i)=> m.type==='prop' ? `
+      <div class="prop${i>=seen(p.id)?' fresh':''}"><p class="label" style="color:var(--menthe-text)">${esc(p.name)} propose une rencontre</p>
+        <p class="h2">${esc(m.when)}</p><div class="meta small"><span>${ico('pin')}${esc(m.where)}</span></div>
+        ${S.meeting && S.meeting.id===p.id ? `<span class="joined">${ico('check')}Rencontre confirmée</span>`
+          : `<button class="es-btn es-btn-parrain" data-act="accept" data-id="${p.id}">Accepter la rencontre</button>`}</div>`
+      : `<div class="bub ${m.from==='me'?'out':'in'}${i>=seen(p.id)?' fresh':''}"><span>${esc(m.text)}</span><span class="small">${esc(m.t)}</span></div>`).join('')}
+    ${typing===p.id ? `<p class="small typing">${esc(p.name)} écrit…</p>` : ''}
+  </div></main>
+  <form class="composer" data-form="send" data-id="${p.id}">
+    <label for="msg" style="position:absolute;left:-9999px">Ton message</label>
+    <textarea id="msg" rows="1" placeholder="Écris à ${esc(p.name)}…">${msgs.length?'':`Salut ${esc(p.name)} ! Je viens d'arriver à ${city().name}.`}</textarea>
+    <button class="send" type="submit" aria-label="Envoyer">${ico('send')}</button></form>`;
+}
+
+function profil(){
+  return `<main><div class="stack">
+    <div class="row"><span class="av c1 lg" aria-hidden="true">${esc((S.name||'?')[0])}</span>
+      <div class="grow"><h1 class="h1">${esc(S.name)}</h1><p class="small muted">À ${city().name} depuis décembre</p></div></div>
+    <section class="stack" style="gap:var(--space-4)"><h2 class="h2">Tes goûts</h2>${goutsPicker()}</section>
+    <section class="card">
+      <h2 class="h2">Devenir parrain</h2>
+      <p class="body">Tu connais ${city().name} comme ta poche ? Aide les nouveaux à s'y sentir chez eux.</p>
+      ${S.parrainMode ? `<span class="joined">${ico('check')}Candidature envoyée. On te recontacte sous une semaine.</span>
+        <button class="es-btn es-btn-ghost" data-act="parrain" style="justify-self:start">Retirer ma candidature</button>`
+        : `<button class="es-btn es-btn-parrain" data-act="parrain" style="justify-self:start">Devenir parrain</button>`}
+    </section>
+    <section class="card"><h2 class="h2">Ta ville</h2><p class="body">${city().name}</p>
+      <button class="es-btn es-btn-secondary" data-act="move" style="justify-self:start">Changer de ville</button></section>
+    <button class="es-btn es-btn-ghost" data-act="reset">Recommencer depuis le début</button>
+  </div></main>`;
+}
+
+function tabs(){
+  const unread = Object.values(S.unread).filter(Boolean).length;
+  const T = [['accueil','home','Accueil'],['parrains','users','Parrains'],['messages','msg','Messages'],['profil','user','Profil']];
+  return `<nav class="tabs" aria-label="Navigation">${T.map(([id,ic,l])=>`<button data-act="tab" data-tab="${id}" ${S.tab===id&&!S.view?'aria-current="page"':''}>${ico(ic)}${l}${id==='messages'&&unread?`<span class="dot">${unread}</span>`:''}</button>`).join('')}</nav>`;
+}
+function appHeader(){
+  return `<header class="top"><div class="lockup grow"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">escale</span></div><span class="small muted">${city().name}</span></header>`;
+}
+
+/* ---------- Rendu ---------- */
+const app = document.getElementById('app');
+function render(){
+  let html;
+  if (S.step !== 'done') { app.style.gridTemplateRows = '1fr auto'; html = onboarding(); }
+  else if (S.view && S.view.type === 'parrain') { app.style.gridTemplateRows = 'auto 1fr auto'; html = parrainDetail(parrain(S.view.id)); }
+  else if (S.view && S.view.type === 'chat') { app.style.gridTemplateRows = 'auto 1fr auto'; html = chat(parrain(S.view.id)); }
+  else {
+    app.style.gridTemplateRows = 'auto 1fr auto';
+    html = appHeader() + ({accueil, parrains:parrainsList, messages:messagesList, profil})[S.tab]() + tabs();
+  }
+  const focusId = document.activeElement && document.activeElement.id;
+  const scrolled = app.querySelector('main')?.scrollTop || 0;
+  app.innerHTML = html + (S._toast ? `<div class="toast" role="status">${esc(S._toast)}</div>` : '');
+  const sc = document.getElementById('scroller'); if (sc) sc.scrollTop = sc.scrollHeight;
+  else if (render.keep) app.querySelector('main').scrollTop = scrolled;
+  render.keep = false;
+  if (focusId && document.getElementById(focusId)) { const el = document.getElementById(focusId); el.focus(); if (el.setSelectionRange) el.setSelectionRange(el.value.length, el.value.length); }
+}
+const go = (patch, keep) => { Object.assign(S, patch); save(); render.keep = keep; render(); };
+
+function sendMsg(id, text){
+  const p = parrain(id);
+  const c = S.convos[id] = S.convos[id] || [];
+  const first = !c.some(m=>m.from==='me');
+  c.push({from:'me', text, t:now()});
+  save(); render();
+  typing = id; setTimeout(render, 600);
+  setTimeout(()=>{
+    typing = null;
+    const conv = S.convos[id];
+    if (first) {
+      conv.push({from:id, text:p.reply, t:now()});
+      conv.push({type:'prop', when:p.meet.when, where:p.meet.where, t:now()});
+    } else {
+      conv.push({from:id, text:['Top !','Avec plaisir.','Ça marche, à très vite.','Je te tiens au courant !'][conv.length % 4], t:now()});
+    }
+    if (!(S.view && S.view.type==='chat' && S.view.id===id)) S.unread[id] = true;
+    save(); render.keep = true; render();
+  }, 1800);
+}
+
+app.addEventListener('input', e => {
+  if (e.target.id === 'name') { S.name = e.target.value.trim(); save(); }
+  if (e.target.id === 'msg') { e.target.style.height = 'auto'; e.target.style.height = Math.min(e.target.scrollHeight,120)+'px'; }
+});
+app.addEventListener('keydown', e => {
+  if (e.target.id === 'msg' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.form.requestSubmit(); }
+});
+app.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ta = f.querySelector('textarea'), t = ta.value.trim();
+  if (t) sendMsg(f.dataset.id, t.slice(0, 1000));
+});
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.city) {
+    const c = CITIES.find(x=>x.id===d.city); err = '';
+    if (c.open) go({city:c.id, waitCity:''}, true); else go({waitCity:c.id, city:''}, true);
+    return;
+  }
+  if (d.gout) {
+    const g = d.gout, on = S.gouts.includes(g);
+    S.gouts = on ? S.gouts.filter(x=>x!==g) : [...S.gouts, g];
+    if (S.step==='done' && S.gouts.length<1) S.gouts=[g];
+    err = ''; b.setAttribute('aria-pressed', String(!on)); save(); return;
+  }
+  switch (d.act) {
+    case 'next':
+      if (S.step === 1) {
+        S.name = (document.getElementById('name')?.value || '').trim();
+        if (!S.name) { err = "Dis-nous ton prénom pour continuer."; render(); document.getElementById('name').focus(); return; }
+        if (!S.city) { err = 'Choisis ta ville pour continuer.'; render(); return; }
+      }
+      err = ''; go({step: S.step + 1}); break;
+    case 'prev': err = ''; go({step: S.step === 2 ? 1 : 0}); break;
+    case 'waitlist':
+      S.name = (document.getElementById('name')?.value || '').trim();
+      go({step:'wait'}); break;
+    case 'restart': go({step:1, waitCity:''}); break;
+    case 'finish':
+      if (S.gouts.length < 3) { err = `Encore ${3 - S.gouts.length} goût${3-S.gouts.length>1?'s':''} à cocher.`; render.keep = true; render(); return; }
+      err = ''; go({step:'done', tab:'parrains', view:null}); toast(`Bienvenue à ${city().name}, ${S.name} !`); render(); break;
+    case 'tab': go({tab:d.tab, view:null}); app.querySelector('main')?.focus?.(); break;
+    case 'open': go({view:{type:'parrain', id:d.id}}); break;
+    case 'chat': S.unread[d.id] = false; go({view:{type:'chat', id:d.id}, tab:'messages'}); document.getElementById('msg')?.focus(); break;
+    case 'back': go({view:null}); break;
+    case 'join': S.joined = [...S.joined, d.ev]; go({}, true); toast("C'est noté, tu es inscrit·e."); render.keep=true; render(); break;
+    case 'leave': S.joined = S.joined.filter(x=>x!==d.ev); go({}, true); break;
+    case 'accept': {
+      const p = parrain(d.id);
+      S.meeting = {id:p.id, when:p.meet.when, where:p.meet.where};
+      S.convos[p.id].push({from:p.id, text:`Génial ! À ${p.meet.when.toLowerCase()} alors.`, t:now()});
+      go({}); toast('Rencontre confirmée'); render(); break;
+    }
+    case 'parrain': go({parrainMode:!S.parrainMode}, true); break;
+    case 'move': go({step:1, view:null, meeting:null}); break;
+    case 'reset': S = fresh(); err=''; save(); render(); break;
+  }
+});
+render();
+}
+</script>
+</body>
+</html>

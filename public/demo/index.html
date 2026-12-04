@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6336c">
+<meta name="description" content="Escale : nouvelle ville, nouvelles têtes. Des parrains qui vivent déjà dans ta ville t'aident à rencontrer du monde.">
+<title>Escale — démo</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<style>.demo-bar{position:sticky;top:0;z-index:5;background:var(--soleil);color:var(--on-accent);font:700 13px/18px var(--font);text-align:center;padding:7px 12px}.demo-bar a{color:inherit}#app{height:calc(100dvh - 32px)}</style>
+</head>
+<body>
+<div class="demo-bar">Démo, données fictives · <a href="/">Vraie appli</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M24 6h16a18 18 0 0 1 18 18v6a18 18 0 0 1-18 18H26L15.03 56.04Q11 59 12.01 54.1L14 44.5A18 18 0 0 1 6 30v-6A18 18 0 0 1 24 6Zm8 13a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z"/></symbol>
+</svg>
+<div id="app" aria-live="polite">
+  <div class="loading"><svg aria-hidden="true"><use href="#mark"/></svg><p class="body muted">Chargement d'Escale…</p></div>
+</div>
+<noscript><p class="body" style="padding:16px">Escale a besoin de JavaScript pour fonctionner.</p></noscript>
+<script type="module" src="/demo/app.js"></script>
+</body>
+</html>

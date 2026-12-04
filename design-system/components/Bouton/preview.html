@@ -1,0 +1,27 @@
+<!-- @dsCard group="Actions" height=96 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../tokens.css">
+<title>Bouton — aperçu</title>
+<style>
+  body { margin:0; font-family:var(--font); background:var(--surface); color:var(--ink); }
+  .row { display:flex; gap:var(--space-2); align-items:center; padding:var(--space-6); flex-wrap:wrap; }
+  .es-btn { font-family:var(--font); font-size:16px; font-weight:700; height:48px; padding:0 var(--space-6); border-radius:var(--radius-full); border:2px solid transparent; cursor:pointer; }
+  .es-btn-primary { background:var(--framboise); color:var(--on-framboise); }
+  .es-btn-secondary { background:var(--surface-raised); color:var(--ink); border-color:var(--ink); }
+  .es-btn-parrain { background:var(--menthe); color:var(--on-accent); }
+  .es-btn-ghost { background:transparent; color:var(--framboise-text); padding:0 var(--space-4); }
+  .es-btn:focus-visible { outline:2px solid var(--focus-ring); outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <button class="es-btn es-btn-primary">Trouver mon parrain</button>
+  <button class="es-btn es-btn-secondary">Voir le profil</button>
+  <button class="es-btn es-btn-parrain">Devenir parrain</button>
+  <button class="es-btn es-btn-ghost">Plus tard</button>
+</div>
+</body>
+</html>

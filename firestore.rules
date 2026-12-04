@@ -1,0 +1,127 @@
+rules_version = '2';
+// Escale — règles de sécurité Firestore
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isAdmin() { return signedIn() && exists(/databases/$(db)/documents/admins/$(me())); }
+    function userOf(uid) { return get(/databases/$(db)/documents/users/$(uid)).data; }
+    function isParrain() { return signedIn() && userOf(me()).get('role', 'membre') == 'parrain'; }
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // Admins : ajoutés à la main dans la console. Lecture de son propre statut seulement.
+    match /admins/{uid} {
+      allow read: if signedIn() && me() == uid;
+      allow write: if false;
+    }
+
+    // Profils
+    match /users/{uid} {
+      function validUser(d) {
+        return str(d.name, 1, 30)
+          && d.city in ['angers', 'lyon', 'paris']
+          && d.gouts is list && d.gouts.size() <= 30
+          && str(d.get('bio', ''), 0, 400)
+          && str(d.get('spot', ''), 0, 80)
+          && str(d.get('motivation', ''), 0, 600)
+          && str(d.get('photo', ''), 0, 120000)
+          && (d.get('photo', '') == '' || d.get('photo', '').matches('data:image/jpeg;base64,[A-Za-z0-9+/=]+'));
+      }
+      allow read: if signedIn();
+      allow create: if signedIn() && me() == uid
+        && request.resource.data.role == 'membre'
+        && request.resource.data.parrainStatus == 'none'
+        && validUser(request.resource.data);
+      // Un membre modifie son profil, et peut seulement demander (pending) ou retirer (none) sa candidature.
+      allow update: if isAdmin() || (signedIn() && me() == uid
+        && !changed().hasAny(['role', 'createdAt'])
+        && (!changed().hasAny(['parrainStatus'])
+            || (resource.data.role == 'membre' && request.resource.data.parrainStatus in ['none', 'pending']))
+        && validUser(request.resource.data));
+      allow delete: if signedIn() && me() == uid;
+    }
+
+    // Sorties proposées par les parrains
+    match /events/{id} {
+      function validEvent(d) {
+        return str(d.title, 3, 80) && str(d.where, 2, 80)
+          && str(d.get('details', ''), 0, 400)
+          && d.city in ['angers', 'lyon', 'paris'] && d.at is timestamp
+          && d.attendees is list && d.attendees.size() <= 200;
+      }
+      allow read: if signedIn();
+      allow create: if isParrain() && request.resource.data.hostId == me()
+        && request.resource.data.attendees.size() == 0 && validEvent(request.resource.data);
+      allow update: if
+        (isParrain() && resource.data.hostId == me() && !changed().hasAny(['hostId', 'attendees']) && validEvent(request.resource.data))
+        || (signedIn() && changed().hasOnly(['attendees']) && validEvent(request.resource.data)
+            && request.resource.data.attendees.toSet().difference(resource.data.attendees.toSet())
+                 .union(resource.data.attendees.toSet().difference(request.resource.data.attendees.toSet())) == [me()].toSet());
+      allow delete: if isAdmin() || (isParrain() && resource.data.hostId == me());
+    }
+
+    // Conversations : toujours entre deux personnes, dont au moins un parrain.
+    match /conversations/{cid} {
+      function members() { return get(/databases/$(db)/documents/conversations/$(cid)).data.members; }
+      allow get: if signedIn() && (resource == null || me() in resource.data.members);
+      allow list: if signedIn() && me() in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.members is list && request.resource.data.members.size() == 2
+        && me() in request.resource.data.members
+        && request.resource.data.members[0] < request.resource.data.members[1]
+        && cid == request.resource.data.members[0] + '_' + request.resource.data.members[1]
+        && (isParrain() || userOf(request.resource.data.members[0]).get('role', '') == 'parrain'
+                        || userOf(request.resource.data.members[1]).get('role', '') == 'parrain'
+            // ou entre deux membres, à partir d'une demande de partenaire publiée par l'un des deux
+            || (request.resource.data.get('req', '') is string && request.resource.data.get('req', '') != ''
+                && get(/databases/$(db)/documents/requests/$(request.resource.data.req)).data.authorId in request.resource.data.members));
+      allow update: if signedIn() && me() in resource.data.members
+        && changed().hasOnly(['lastText', 'lastAt', 'lastFrom', 'readAt', 'meeting']);
+
+      match /messages/{mid} {
+        allow read: if signedIn() && me() in members();
+        allow create: if signedIn() && me() in members()
+          && request.resource.data.from == me()
+          && str(request.resource.data.text, 1, 1000)
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    // Demandes de partenaires : tout membre peut en publier ; les autres s'y ajoutent ou s'en retirent.
+    match /requests/{id} {
+      function validReq(d) {
+        return str(d.title, 3, 80) && str(d.get('details', ''), 0, 400) && str(d.get('where', ''), 0, 80)
+          && str(d.get('gout', ''), 0, 30) && d.city in ['angers', 'lyon', 'paris']
+          && (d.at == null || d.at is timestamp)
+          && d.spots is int && d.spots >= 1 && d.spots <= 10
+          && d.joined is list && d.joined.size() <= d.spots
+          && d.status in ['open', 'closed'];
+      }
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.authorId == me()
+        && request.resource.data.joined.size() == 0 && request.resource.data.status == 'open'
+        && validReq(request.resource.data);
+      allow update: if
+        (signedIn() && resource.data.authorId == me() && !changed().hasAny(['authorId', 'joined', 'city']) && validReq(request.resource.data))
+        || (signedIn() && resource.data.authorId != me() && changed().hasOnly(['joined']) && validReq(request.resource.data)
+            && (resource.data.status == 'open' || !(me() in request.resource.data.joined))
+            && request.resource.data.joined.toSet().difference(resource.data.joined.toSet())
+                 .union(resource.data.joined.toSet().difference(request.resource.data.joined.toSet())) == [me()].toSet());
+      allow delete: if isAdmin() || (signedIn() && resource.data.authorId == me());
+    }
+
+    // Signalements : visibles des admins uniquement.
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.by == me() && str(request.resource.data.reason, 1, 600);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Liste d'attente des villes pas encore ouvertes
+    match /waitlist/{uid} {
+      allow create, update: if signedIn() && me() == uid && str(request.resource.data.city, 2, 40);
+      allow read: if isAdmin() || (signedIn() && me() == uid);
+    }
+  }
+}

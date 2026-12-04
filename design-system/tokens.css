@@ -1,0 +1,61 @@
+/* Escale — généré depuis tokens.json (v2, décembre 2026) */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root, [data-theme="light"] {
+  --surface: #fff6f8;
+  --surface-raised: #ffffff;
+  --ink: #2a1424;
+  --ink-muted: #6e5566;
+  --line: #f3dce4;
+  --framboise: #d6336c;
+  --on-framboise: #ffffff;
+  --framboise-vif: #e8457c;
+  --framboise-text: #b81f57;
+  --framboise-soft: #ffe0ea;
+  --soleil: #ffd66b;
+  --menthe: #19c39b;
+  --menthe-text: #0e7c63;
+  --on-accent: #2a1424;
+  --danger: #b3261e;
+  --focus-ring: #2a1424;
+}
+
+[data-theme="dark"] {
+  --surface: #1e0f1a;
+  --surface-raised: #2b1826;
+  --ink: #fff0f4;
+  --ink-muted: #c9b3c1;
+  --line: #47293d;
+  --framboise: #ff6b9a;
+  --on-framboise: #2a1424;
+  --framboise-vif: #ff6b9a;
+  --framboise-text: #ff8fb3;
+  --framboise-soft: #4a1d32;
+  --soleil: #ffd66b;
+  --menthe: #2dd4a7;
+  --menthe-text: #2dd4a7;
+  --on-accent: #2a1424;
+  --danger: #ff8a80;
+  --focus-ring: #ffd66b;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --radius-full: 999px;
+  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.display { font-family: var(--font); font-size: 46px; line-height: 48px; font-weight: 800; letter-spacing: -0.03em; }
+.h1 { font-family: var(--font); font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -0.02em; }
+.h2 { font-family: var(--font); font-size: 20px; line-height: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.body { font-family: var(--font); font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0; }
+.body-strong { font-family: var(--font); font-size: 16px; line-height: 24px; font-weight: 700; letter-spacing: 0; }
+.small { font-family: var(--font); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
+.label { font-family: var(--font); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
