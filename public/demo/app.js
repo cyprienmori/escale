@@ -58,7 +58,7 @@ const S = {
   ob: { city: '', waitCity: '', gouts: [] },
   f: {}, open: {}, filter: 'tous',
   err: '', busy: false, toast: '',
-  parrains: [], events: [], requests: [], convos: [], messages: [], hosts: {}, pending: [], reports: [],
+  parrains: [], events: [], requests: [], news: [], convos: [], messages: [], hosts: {}, pending: [], reports: [],
   rfilter: 'toutes',
 };
 const subs = {};
@@ -332,6 +332,7 @@ function accueil() {
   return `<main><div class="stack">
     <div class="row">${av({ ...me, id: S.user.uid }, 'sm')}<div class="grow"><p class="small muted">Salut ${esc(me.name)} !</p><h1 class="h1">${c} t'attend.</h1></div></div>
     ${meet}${hero}
+    ${newsSection()}
     <section class="stack" style="gap:var(--space-3)">
       <div class="sectionhead"><h2 class="h2">Bientôt à ${c}</h2>
         ${me.role === 'parrain' ? `<button class="es-btn es-btn-ghost sm" data-act="view" data-type="event-new">${ico('plus')}Proposer</button>` : ''}</div>
@@ -345,6 +346,35 @@ function accueil() {
     </section>
   </div></main>`;
 }
+/* ---------- Actus du coin (IA) ---------- */
+const NEWS_CAT = { concert: 'Concert', expo: 'Expo', sport: 'Sport', fete: 'Fête', marche: 'Marché', atelier: 'Atelier', theatre: 'Théâtre', nature: 'Nature', autre: 'Sortie' };
+const newsDay = it => new Date(`${it.date}T12:00`);
+function upcomingNews() {
+  const today = new Date().toISOString().slice(0, 10);
+  return (S.news || []).map((it, i) => ({ ...it, i })).filter(it => (it.endDate || it.date) >= today);
+}
+function newsSection() {
+  const items = upcomingNews();
+  if (!items.length) return '';
+  const c = cityName(S.me.city);
+  return `<section class="stack" style="gap:var(--space-3)">
+    <div class="sectionhead"><h2 class="h2">Cette semaine à ${c}</h2></div>
+    <div class="scroller-x news-row">${items.map(it => {
+      const d = newsDay(it), safeUrl = /^https?:\/\//.test(it.url) ? it.url : '';
+      return `<article class="card news">
+        <p class="small" style="color:var(--framboise-text);font-weight:700">${esc(NEWS_CAT[it.category] || 'Sortie')} · ${esc(d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }))}${it.time ? ' · ' + esc(it.time) : ''}</p>
+        <h3 class="h2">${esc(it.title)}</h3>
+        <div class="meta small"><span>${ico('pin')}${esc(it.where)}</span>${it.price ? `<span>${esc(it.price)}</span>` : ''}</div>
+        <p class="body muted">${esc(it.summary)}</p>
+        <div class="row" style="margin-top:auto;flex-wrap:wrap">
+          <button class="es-btn es-btn-primary sm" data-act="news-partner" data-i="${it.i}">${ico('duo')}Chercher un partenaire</button>
+          ${safeUrl ? `<a class="small muted" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}
+        </div>
+      </article>`; }).join('')}</div>
+    <p class="small muted">Trouvé automatiquement sur le web : vérifie les infos sur la source avant d'y aller.</p>
+  </section>`;
+}
+
 function eventCard(e) {
   const h = S.hosts[e.hostId], mine = e.hostId === S.user.uid, att = e.attendees || [], j = att.includes(S.user.uid);
   const d = toDate(e.at), isNew = e.createdAt && Date.now() - toDate(e.createdAt) < 2 * 864e5;
@@ -626,7 +656,10 @@ function watchUser(uid) {
 function startApp() {
   const uid = S.user.uid, city = S.me.city;
   if (subs.city !== city) {
-    ['parrains', 'events', 'requests'].forEach(unsub);
+    ['parrains', 'events', 'requests', 'news'].forEach(unsub);
+    // Actus du coin, écrites par l'IA (fonction refreshNews). Section cachée tant que le doc n'existe pas.
+    S.news = [];
+    subs.news = onSnapshot(doc(db, 'news', city), s => { S.news = s.exists() ? (s.data().items || []) : []; render(); }, () => {});
     subs.requests = onSnapshot(query(collection(db, 'requests'), where('city', '==', city)), s => {
       S.requests = s.docs.map(d => ({ id: d.id, ...d.data() }));
       S.requests.forEach(r => { watchUser(r.authorId); (r.joined || []).forEach(watchUser); });
@@ -679,7 +712,7 @@ async function sendMessage(cid, text) {
 /* ---------- Session ---------- */
 onAuthStateChanged(auth, async u => {
   unsubAll(); hostWatch.clear();
-  Object.assign(S, { user: u, me: null, isAdmin: false, view: null, convos: [], events: [], requests: [], parrains: [], messages: [], hosts: {}, pending: [], reports: [] });
+  Object.assign(S, { user: u, me: null, isAdmin: false, view: null, convos: [], events: [], requests: [], news: [], parrains: [], messages: [], hosts: {}, pending: [], reports: [] });
   if (!u) { S.ready = true; S.screen = 'welcome'; render(); return; }
   try { S.isAdmin = (await getDoc(doc(db, 'admins', u.uid))).exists(); } catch (e) { S.isAdmin = false; }
   let first = true;
@@ -850,6 +883,20 @@ app.addEventListener('click', e => {
     case 'photo-del': act(() => updateDoc(doc(db, 'users', uid), { photo: '' })); break;
     case 'logout': unsubAll(); signOut(auth); S.f = {}; S.ob = { city: '', waitCity: '', gouts: [] }; break;
     case 'tab': S.view = null; unsub('messages'); S.f['g-search'] = ''; go({ tab: d.tab }); break;
+    case 'news-partner': {
+      // Pré-remplit une demande de partenaire à partir d'une actu.
+      const it = S.news[+d.i]; if (!it) return;
+      const m = /^(\d{1,2})\s*h\s*(\d{2})?/i.exec(it.time || '');
+      Object.assign(S.f, {
+        'rq-title': `Aller à : ${it.title}`.slice(0, 80),
+        'rq-details': `Quelqu'un pour y aller avec moi ? ${it.url}`.slice(0, 400),
+        'rq-where': (it.where || '').slice(0, 80),
+        'rq-date': it.date >= new Date().toISOString().slice(0, 10) ? it.date : '',
+        'rq-time': m ? `${m[1].padStart(2, '0')}:${m[2] || '00'}` : '',
+        'rq-gout': '', 'rq-spots': '1',
+      });
+      S.err = ''; go({ view: { type: 'request-new' } }); break;
+    }
     case 'view':
       S.err = '';
       if (d.type === 'chat') openChat(d.id);

@@ -118,6 +118,12 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // Actus du coin : écrites uniquement par la fonction refreshNews (Admin SDK), lues par les membres.
+    match /news/{city} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
     // Liste d'attente des villes pas encore ouvertes
     match /waitlist/{uid} {
       allow create, update: if signedIn() && me() == uid && str(request.resource.data.city, 2, 40);

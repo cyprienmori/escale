@@ -172,6 +172,15 @@ function seed() {
     ['Brocante du dimanche matin', 6, 8, 'Place Imbach', 'Brocantes', 'yasmine', '', 2, ['nina']],
   ];
   rq.forEach(([title, d, h, where, gout, author, details, spots, joined], i) => store.set('requests/r' + i, { title, at: d === null ? null : at(d, h), where, gout, authorId: author, details, spots, joined, city: 'angers', status: 'open', createdAt: new Timestamp(Date.now() - (i + 1) * 5 * 36e5) }));
+  // Actus du coin, comme les écrirait l'IA (fictives ici)
+  const day = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  store.set('news/angers', { updatedAt: new Timestamp(Date.now() - 6 * 36e5), items: [
+    { title: 'Marché de créateurs aux Halles', summary: 'Une trentaine d’artisans du coin, du café et de la musique : parfait pour flâner un samedi.', where: 'Place Louis-Imbach', date: day(1), time: '10h00', price: 'Gratuit', category: 'marche', url: 'https://example.com/demo/marche' },
+    { title: 'Concert indie pop au Chabada', summary: 'Un groupe nantais qui monte, en ouverture une jeune artiste angevine.', where: 'Le Chabada', date: day(2), time: '20h30', price: '14 €', category: 'concert', url: 'https://example.com/demo/concert' },
+    { title: 'Run du lac de Maine', summary: 'Footing collectif de 6 km, tous niveaux, suivi d’un café offert.', where: 'Lac de Maine, parking Nord', date: day(3), time: '09h30', price: 'Gratuit', category: 'sport', url: 'https://example.com/demo/run' },
+    { title: 'Expo photo « La Loire en hiver »', summary: 'Des tirages grand format pris au fil du fleuve, entrée libre le week-end.', where: 'Collégiale Saint-Martin', date: day(0), endDate: day(9), time: null, price: 'Gratuit', category: 'expo', url: 'https://example.com/demo/expo' },
+    { title: 'Atelier initiation à la céramique', summary: 'Deux heures pour façonner son premier bol, matériel fourni.', where: 'Quartier Doutre', date: day(4), time: '18h30', price: '25 €', category: 'atelier', url: 'https://example.com/demo/ceramique' },
+  ] });
   store.set('users/' + ME, { name: 'Léa', city: 'angers', gouts: ['Concerts live', 'Brunchs', 'Escalade', 'Jazz', 'Expos', 'Kitesurf'], bio: 'Arrivée de Rennes en septembre. Je cherche des gens pour grimper et aller à des concerts.', spot: 'Les bords de Maine', motivation: '', photo: portrait(['#ffe0ea', '#d6336c'], '#f3d2bd', '#6b3a1e', '#ffd66b', 'long'), role: 'membre', parrainStatus: 'none', createdAt: new Timestamp(Date.now() - 12 * 864e5) });
   const ev = [
     ['Apéro au bord de la Maine', 0, 19, 'Quai Ligny', 'tom', 'On se retrouve en bas des escaliers, j’apporte de quoi grignoter.', ['karim', 'margaux', 'sacha']],
