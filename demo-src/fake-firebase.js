@@ -64,7 +64,7 @@ export const where = (f, op, v) => ({ kind: 'where', f, op, v });
 export const orderBy = f => ({ kind: 'order', f });
 export const limit = n => ({ kind: 'limit', n });
 export const query = (col, ...cs) => ({ type: 'query', path: col.path, cs });
-const snapDoc = (path, d) => ({ id: path.split('/').at(-1), exists: () => d !== undefined, data: () => clone(d) });
+const snapDoc = (path, d) => ({ id: path.split('/').at(-1), ref: { type: 'doc', path }, exists: () => d !== undefined, data: () => clone(d) });
 const ms = v => v instanceof Timestamp ? v.ms : v;
 function runQuery(q) {
   const depth = q.path.split('/').length + 1;
@@ -76,6 +76,7 @@ function runQuery(q) {
   }
   return { docs: rows.map(([p, d]) => snapDoc(p, d)) };
 }
+export async function getDocs(q) { return runQuery(q.type === 'query' ? q : { path: q.path, cs: [] }); }
 export async function getDoc(ref) { return snapDoc(ref.path, store.get(ref.path)); }
 export async function setDoc(ref, data) { write(ref.path, data, false); }
 export async function updateDoc(ref, data) { write(ref.path, data, true); }
@@ -106,6 +107,9 @@ export async function signInWithEmailAndPassword() { current = { uid: ME, email:
 export async function sendPasswordResetEmail() {}
 export async function signOut() { current = null; fireAuth(); }
 export async function updateProfile(u, p) { Object.assign(u, p); }
+export const EmailAuthProvider = { credential: (email, pw) => ({ email, pw }) };
+export async function reauthenticateWithCredential(u, c) { if (!c.pw) throw { code: 'auth/invalid-credential' }; }
+export async function deleteUser() { current = null; fireAuth(); }
 
 /* ---------- Portraits dessinés (pas de vraies personnes) ---------- */
 function portrait(bg, skin, hair, shirt, style) {

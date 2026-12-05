@@ -78,6 +78,8 @@ service cloud.firestore {
                 && get(/databases/$(db)/documents/requests/$(request.resource.data.req)).data.authorId in request.resource.data.members));
       allow update: if signedIn() && me() in resource.data.members
         && changed().hasOnly(['lastText', 'lastAt', 'lastFrom', 'readAt', 'meeting']);
+      // Suppression de compte : chacun peut effacer ses conversations.
+      allow delete: if signedIn() && me() in resource.data.members;
 
       match /messages/{mid} {
         allow read: if signedIn() && me() in members();
@@ -85,7 +87,9 @@ service cloud.firestore {
           && request.resource.data.from == me()
           && str(request.resource.data.text, 1, 1000)
           && request.resource.data.createdAt == request.time;
-        allow update, delete: if false;
+        allow update: if false;
+        // Chacun peut effacer ses propres messages (suppression de compte).
+        allow delete: if signedIn() && resource.data.from == me();
       }
     }
 
@@ -127,6 +131,7 @@ service cloud.firestore {
     // Liste d'attente des villes pas encore ouvertes
     match /waitlist/{uid} {
       allow create, update: if signedIn() && me() == uid && str(request.resource.data.city, 2, 40);
+      allow delete: if signedIn() && me() == uid;
       allow read: if isAdmin() || (signedIn() && me() == uid);
     }
   }

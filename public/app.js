@@ -2,11 +2,11 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword,
-  sendPasswordResetEmail, signOut, updateProfile,
+  sendPasswordResetEmail, signOut, updateProfile, deleteUser, reauthenticateWithCredential, EmailAuthProvider,
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc, collection,
-  query, where, onSnapshot, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove, Timestamp, writeBatch,
+  query, where, onSnapshot, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove, Timestamp, writeBatch, getDocs,
 } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 
 const fb = initializeApp({
@@ -146,6 +146,8 @@ const errFr = e => ({
   'auth/too-many-requests': 'Trop d’essais. Réessaie dans quelques minutes.',
   'auth/network-request-failed': 'Pas de connexion. Vérifie ton réseau.',
   'permission-denied': "Cette action n'est pas autorisée.",
+  'terms': 'Coche la case pour accepter les conditions d’utilisation.',
+  'auth/requires-recent-login': 'Par sécurité, reconnecte-toi puis recommence.',
   'photo': "Cette image n'a pas pu être lue. Essaie une photo JPEG ou PNG.",
 }[e?.code] || 'Oups, quelque chose a coincé. Réessaie.');
 async function act(fn) {
@@ -179,6 +181,8 @@ const logo = `<div class="lockup"><svg aria-hidden="true"><use href="#mark"/></s
 const errBox = () => S.err ? `<p class="err" role="alert">${esc(S.err)}</p>` : '';
 const busy = label => S.busy ? 'Un instant…' : label;
 const field = (id, label, type = 'text', extra = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${val(id)}" ${extra}></div>`;
+const TERMS_VERSION = '2026-12';
+const legalLinks = `<p class="small muted legal-links"><a href="/legal/cgu.html" target="_blank">Conditions</a> · <a href="/legal/confidentialite.html" target="_blank">Confidentialité</a> · <a href="/legal/mentions.html" target="_blank">Mentions légales</a></p>`;
 const steps = n => `<div class="steps" aria-label="Étape ${n} sur 4">${[1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
 
 function welcome() {
@@ -190,6 +194,7 @@ function welcome() {
   <div class="foot">
     <button class="es-btn es-btn-primary block" data-act="go" data-to="signup">Créer mon compte</button>
     <button class="es-btn es-btn-ghost" data-act="go" data-to="login">J'ai déjà un compte</button>
+    ${legalLinks}
   </div>`;
 }
 function signup() {
@@ -200,6 +205,8 @@ function signup() {
     ${field('email', 'Ton e-mail', 'email', 'autocomplete="email" required')}
     ${field('password', 'Ton mot de passe', 'password', 'autocomplete="new-password" minlength="8" required')}
     <p class="hint">8 caractères minimum.</p>
+    <label class="check"><input type="checkbox" id="terms" ${S.f.terms ? 'checked' : ''} required>
+      <span class="small">J'ai 18 ans ou plus et j'accepte les <a href="/legal/cgu.html" target="_blank">conditions d'utilisation</a>. J'ai lu la <a href="/legal/confidentialite.html" target="_blank">politique de confidentialité</a>.</span></label>
     ${errBox()}
   </div></main>
   <div class="foot"><button class="es-btn es-btn-primary block" type="submit">${busy('Continuer')}</button>
@@ -577,6 +584,7 @@ function profil() {
       <label class="es-btn es-btn-secondary sm filebtn">${ico('camera')}${me.photo ? 'Changer de photo' : 'Ajouter une photo'}<input type="file" accept="image/*" data-photo="1"></label>
       ${me.photo ? `<button class="es-btn es-btn-ghost sm" data-act="photo-del">Retirer la photo</button>` : ''}</div>
     <section class="card" style="gap:var(--space-4)"><h2 class="h2">Toi en quelques mots</h2>
+      ${field('p-name', 'Ton prénom', 'text', 'maxlength="30" autocomplete="given-name"')}
       <div class="field"><label for="p-bio">Ta bio</label><textarea id="p-bio" class="area" maxlength="400" placeholder="Arrivée de Rennes en septembre, je cherche des gens pour grimper.">${val('p-bio')}</textarea></div>
       ${field('p-spot', 'Ton coin préféré', 'text', 'maxlength="80" placeholder="Les bords de Maine"')}
       <button class="es-btn es-btn-secondary sm" data-act="save-bio" style="justify-self:start">${busy('Enregistrer')}</button></section>
@@ -588,7 +596,41 @@ function profil() {
       <button class="es-btn es-btn-secondary sm" data-act="go" data-to="city" style="justify-self:start">Changer de ville</button></section>
     ${errBox()}
     <div class="actions" style="justify-content:center"><button class="es-btn es-btn-ghost" data-act="logout">Me déconnecter</button></div>
+    <div class="actions" style="justify-content:center"><button class="es-btn es-btn-ghost sm danger-text" data-act="view" data-type="delete-account">Supprimer mon compte</button></div>
+    ${legalLinks}
   </div></main>`;
+}
+function deleteAccount() {
+  return `<header class="top"><button class="iconbtn" data-act="back" aria-label="Retour">${ico('back')}</button><h1 class="grow">Supprimer mon compte</h1></header>
+  <form data-form="delete-account" class="contents"><main><div class="stack" style="gap:var(--space-4)">
+    <p class="body">C'est définitif. On efface :</p>
+    <ul class="body" style="margin:0;padding-left:1.2em;display:grid;gap:4px">
+      <li>ton profil, ta photo et tes goûts ;</li>
+      <li>tes demandes de partenaire et les sorties que tu as proposées ;</li>
+      <li>tes conversations et les messages que tu as envoyés ;</li>
+      <li>ton inscription aux sorties et aux demandes des autres.</li>
+    </ul>
+    <p class="small muted">Les signalements déjà envoyés à l'équipe sont gardés un an au plus, pour la sécurité de la communauté.</p>
+    ${field('del-password', 'Ton mot de passe, pour confirmer', 'password', 'autocomplete="current-password" required')}
+    ${errBox()}
+  </div></main>
+  <div class="foot"><button class="es-btn es-btn-primary block danger-bg" type="submit">${busy('Supprimer définitivement')}</button>
+    <button class="es-btn es-btn-ghost" type="button" data-act="back">Annuler</button></div></form>`;
+}
+async function wipeAccount(uid) {
+  const all = async q => (await getDocs(q)).docs;
+  // Ses demandes et ses sorties ; on se retire de celles des autres.
+  for (const d of await all(query(collection(db, 'requests'), where('authorId', '==', uid)))) await deleteDoc(d.ref);
+  for (const d of await all(query(collection(db, 'requests'), where('joined', 'array-contains', uid)))) await updateDoc(d.ref, { joined: arrayRemove(uid) });
+  for (const d of await all(query(collection(db, 'events'), where('hostId', '==', uid)))) await deleteDoc(d.ref);
+  for (const d of await all(query(collection(db, 'events'), where('attendees', 'array-contains', uid)))) await updateDoc(d.ref, { attendees: arrayRemove(uid) });
+  // Ses messages, puis les conversations.
+  for (const c of await all(query(collection(db, 'conversations'), where('members', 'array-contains', uid)))) {
+    for (const m of await all(query(collection(db, 'conversations', c.id, 'messages'), where('from', '==', uid)))) await deleteDoc(m.ref);
+    await deleteDoc(c.ref);
+  }
+  await deleteDoc(doc(db, 'waitlist', uid)).catch(() => {});
+  await deleteDoc(doc(db, 'users', uid));
 }
 function admin() {
   return `<header class="top"><button class="iconbtn" data-act="back" aria-label="Retour">${ico('back')}</button><h1 class="grow">Espace équipe</h1></header>
@@ -629,6 +671,7 @@ function render() {
   else if (v?.type === 'chat') { rows = 'auto 1fr auto'; html = chat(S.convos.find(c => c.id === v.id)); }
   else if (v?.type === 'event-new') { rows = 'auto 1fr auto'; html = eventNew(); }
   else if (v?.type === 'request-new') { rows = 'auto 1fr auto'; html = requestNew(); }
+  else if (v?.type === 'delete-account') { rows = 'auto 1fr auto'; html = deleteAccount(); }
   else if (v?.type === 'admin') { rows = 'auto 1fr'; html = admin(); }
   else { rows = 'auto 1fr auto'; html = appHeader() + ({ accueil, parrains: parrainsList, partenaires: requestsList, messages: messagesList, profil })[S.tab]() + tabs(); }
   const a = document.activeElement, focusId = a?.id, selStart = a?.selectionStart;
@@ -724,7 +767,7 @@ onAuthStateChanged(auth, async u => {
     }
     const wasRole = S.me?.role;
     S.me = s.data(); S.hosts[u.uid] = { id: u.uid, ...S.me };
-    if (first) { S.f['p-bio'] = S.me.bio || ''; S.f['p-spot'] = S.me.spot || ''; }
+    if (first) { S.f['p-bio'] = S.me.bio || ''; S.f['p-spot'] = S.me.spot || ''; S.f['p-name'] = S.me.name || ''; }
     if (wasRole === 'membre' && S.me.role === 'parrain') toast('Bienvenue parmi les parrains !');
     if (!['city', 'photo'].includes(S.screen)) S.screen = 'app';
     first = false;
@@ -759,7 +802,7 @@ function addCustomGout() {
 /* ---------- Événements ---------- */
 app.addEventListener('input', e => {
   const t = e.target;
-  if (t.id) S.f[t.id] = t.value;
+  if (t.id) S.f[t.id] = t.type === 'checkbox' ? t.checked : t.value;
   if (t.id === 'g-search') render();
   if (t.id === 'msg') { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 120) + 'px'; }
 });
@@ -785,10 +828,21 @@ app.addEventListener('submit', e => {
   if (kind === 'signup') act(async () => {
     const name = (f.name || '').trim();
     if ((f.password || '').length < 8) throw { code: 'auth/weak-password' };
+    if (!f.terms) throw { code: 'terms' };
     S.pendingName = name;
     const cred = await createUserWithEmailAndPassword(auth, (f.email || '').trim(), f.password);
     await updateProfile(cred.user, { displayName: name });
     S.f.password = '';
+  });
+  if (kind === 'delete-account') act(async () => {
+    const u = auth.currentUser;
+    await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, f['del-password'] || ''));
+    S.f['del-password'] = '';
+    unsubAll();
+    await wipeAccount(u.uid);
+    await deleteUser(u);
+    S.f = {}; S.ob = { city: '', waitCity: '', gouts: [] }; S.view = null;
+    toast('Ton compte a été supprimé. Bonne continuation !');
   });
   if (kind === 'login') act(async () => { await signInWithEmailAndPassword(auth, (f.email || '').trim(), f.password || ''); S.f.password = ''; });
   if (kind === 'reset') act(async () => { await sendPasswordResetEmail(auth, (f.email || '').trim()); S.screen = 'login'; toast('Lien envoyé. Regarde ta boîte mail.'); });
@@ -875,7 +929,7 @@ app.addEventListener('click', e => {
         const name = (S.user.displayName || S.pendingName || 'Toi').slice(0, 30);
         S.screen = 'photo'; // avant l'écriture : l'instantané du profil ne doit pas basculer sur l'appli
         try {
-          await setDoc(doc(db, 'users', uid), { name, city: S.ob.city, gouts: S.ob.gouts, bio: '', spot: '', motivation: '', photo: '', role: 'membre', parrainStatus: 'none', createdAt: serverTimestamp() });
+          await setDoc(doc(db, 'users', uid), { name, city: S.ob.city, gouts: S.ob.gouts, bio: '', spot: '', motivation: '', photo: '', role: 'membre', parrainStatus: 'none', createdAt: serverTimestamp(), termsVersion: TERMS_VERSION, termsAt: serverTimestamp() });
         } catch (e) { S.screen = 'gouts'; throw e; }
         S.f['g-search'] = '';
       }); break;
@@ -936,7 +990,10 @@ app.addEventListener('click', e => {
     case 'report-on': S.view = { ...S.view, report: true, propose: false }; render(); document.getElementById('r-reason')?.focus(); break;
     case 'report-off': S.view = { ...S.view, report: false }; render(); break;
     case 'save-bio': act(async () => {
-      await updateDoc(doc(db, 'users', uid), { bio: (S.f['p-bio'] || '').trim().slice(0, 400), spot: (S.f['p-spot'] || '').trim().slice(0, 80) });
+      const name = (S.f['p-name'] || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+      if (!name) { S.err = 'Ton prénom ne peut pas être vide.'; return; }
+      S.f['p-name'] = name;
+      await updateDoc(doc(db, 'users', uid), { name, bio: (S.f['p-bio'] || '').trim().slice(0, 400), spot: (S.f['p-spot'] || '').trim().slice(0, 80) });
       toast('Profil enregistré');
     }); break;
     case 'parrain-apply': act(async () => {
