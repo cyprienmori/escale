@@ -4,22 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d6336c">
-<meta name="description" content="Escale : nouvelle ville, nouvelles têtes. Des parrains qui vivent déjà dans ta ville t'aident à rencontrer du monde.">
-<title>Escale</title>
+<title>Escale — Nouvelle ville, nouvelles têtes</title>
+<meta name="description" content="Tu viens d'arriver à Angers, Lyon ou Paris ? Des parrains qui vivent déjà là t'aident à rencontrer du monde. Gratuit, pour les 20-35 ans.">
+<meta property="og:title" content="Escale — Nouvelle ville, nouvelles têtes">
+<meta property="og:description" content="Des parrains locaux pour t'aider à rencontrer du monde quand tu arrives dans une nouvelle ville. Gratuit.">
+<meta property="og:image" content="https://escale-ville.fr/img/s-accueil.webp">
+<meta property="og:type" content="website">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/styles.css">
+<style>
+html,body{height:auto}
+body{overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.nav{display:flex;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
+.nav .lp-lockup svg{width:34px;height:34px;color:var(--framboise)}
+.nav .lp-lockup .word{font:800 26px/1 var(--font);letter-spacing:-.02em}
+.nav .lp-lockup{display:flex;align-items:center;gap:8px;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px/1 var(--font);text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--framboise);color:var(--on-framboise)}
+.btn-s{background:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+.btn-sm{min-height:40px;padding:0 16px;font-size:15px}
+.lp-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:32px 0 64px}
+.kicker{display:inline-block;background:var(--framboise-soft);color:var(--framboise-text);font:700 13px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+.lp-hero h1{font:800 clamp(38px,6vw,64px)/1.03 var(--font);letter-spacing:-.03em;margin:18px 0}
+.lp-hero h1 em{font-style:normal;color:var(--framboise)}
+.lead{font:500 19px/1.55 var(--font);color:var(--ink-muted);max-width:34em;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.lp-note{font-size:14px;color:var(--ink-muted);margin-top:14px}
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:250px;border-radius:34px;background:var(--surface-raised);padding:8px;box-shadow:0 30px 60px -20px rgba(42,20,36,.35),0 0 0 1px var(--line)}
+.phone img{display:block;width:100%;border-radius:27px}
+.phone.a{right:110px;top:0;transform:rotate(-4deg);z-index:2}
+.phone.b{right:0;top:70px;transform:rotate(5deg)}
+.blob{position:absolute;inset:40px 20px 20px 40px;background:radial-gradient(circle at 30% 30%,var(--framboise-soft),transparent 60%),radial-gradient(circle at 80% 70%,#ffe9a8,transparent 55%);filter:blur(10px);z-index:0}
+section{padding:72px 0}
+h2.t{font:800 clamp(28px,4vw,40px)/1.1 var(--font);letter-spacing:-.02em;margin:0 0 12px}
+.sub{color:var(--ink-muted);font-size:18px;margin:0 0 36px;max-width:40em}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stp{background:var(--surface-raised);border:1px solid var(--line);border-radius:24px;padding:26px}
+.stp .n{width:40px;height:40px;border-radius:50%;background:var(--framboise);color:var(--on-framboise);display:grid;place-items:center;font:800 18px/1 var(--font);margin-bottom:16px}
+.stp h3{font:700 20px/1.25 var(--font);margin:0 0 8px}
+.stp p{margin:0;color:var(--ink-muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.split .shot{max-width:300px;justify-self:center;border-radius:30px;padding:8px;background:var(--surface-raised);box-shadow:0 24px 50px -20px rgba(42,20,36,.3),0 0 0 1px var(--line)}
+.split .shot img{display:block;width:100%;border-radius:23px}
+.ticks{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:14px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.ticks li::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--menthe) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:1px}
+.parrain{background:var(--ink);color:#fff;border-radius:32px;padding:56px 48px;position:relative;overflow:hidden}
+.parrain h2.t{color:#fff}
+.parrain .sub{color:#e9d3df}
+.parrain .ticks li::before{background-color:var(--soleil);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a1424' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E")}
+.parrain .btn-p{background:var(--soleil);color:var(--on-accent)}
+.parrain .btn-s{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.parrain::after{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:var(--framboise);opacity:.45}
+.lp-cities{display:flex;gap:12px;flex-wrap:wrap}
+.lp-city{background:var(--surface-raised);border:1px solid var(--line);border-radius:20px;padding:18px 22px;min-width:150px}
+.lp-city b{display:block;font:800 22px/1.2 var(--font)}
+.lp-city span{font-size:14px;color:var(--ink-muted)}
+.lp-city.on{border-color:var(--framboise);box-shadow:0 0 0 2px var(--framboise-soft)}
+.lp-city.on span{color:var(--framboise-text);font-weight:700}
+details.faq{background:var(--surface-raised);border:1px solid var(--line);border-radius:18px;padding:0 22px;margin-bottom:10px}
+details.faq summary{cursor:pointer;list-style:none;font:700 18px/1.3 var(--font);padding:20px 0;display:flex;justify-content:space-between;gap:12px}
+details.faq summary::after{content:"+";font-size:24px;color:var(--framboise)}
+details.faq[open] summary::after{content:"–"}
+details.faq p{margin:0 0 20px;color:var(--ink-muted)}
+.final{text-align:center}
+.final .ctas{justify-content:center}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--ink-muted);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:860px){
+  .lp-hero,.split{grid-template-columns:1fr}
+  .phones{height:470px;max-width:400px;margin:0 auto;width:100%}
+  .phone{width:210px}
+  .phone.a{right:auto;left:0}
+  .phone.b{right:12px}
+  .steps3{grid-template-columns:1fr}
+  .split .shot{order:-1;max-width:260px}
+  .parrain{padding:40px 24px}
+  section{padding:52px 0}
+}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 64 64"><path fill="currentColor" fill-rule="evenodd" d="M24 6h16a18 18 0 0 1 18 18v6a18 18 0 0 1-18 18H26L15.03 56.04Q11 59 12.01 54.1L14 44.5A18 18 0 0 1 6 30v-6A18 18 0 0 1 24 6Zm8 13a8 8 0 1 0 0 16a8 8 0 1 0 0-16Z"/></symbol>
 </svg>
-<div id="app" aria-live="polite">
-  <div class="loading"><svg aria-hidden="true"><use href="#mark"/></svg><p class="body muted">Chargement d'Escale…</p></div>
+
+<header class="wrap nav">
+  <a class="lp-lockup" href="/" aria-label="Escale, accueil"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">escale</span></a>
+  <a class="btn btn-s btn-sm" href="/app/">Se connecter</a>
+</header>
+
+<main>
+<div class="wrap lp-hero">
+  <div>
+    <span class="kicker">Gratuit · 20-35 ans · Angers, Lyon, Paris</span>
+    <h1>Nouvelle ville,<br><em>nouvelles têtes.</em></h1>
+    <p class="lead">Tu viens de déménager et tu ne connais personne ? Sur Escale, des <strong>parrains</strong> qui vivent déjà dans ta ville t'accueillent, te font découvrir leurs coins préférés et te présentent du monde.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="/app/">Créer mon compte</a>
+      <a class="btn btn-s" href="/demo/">Voir la démo</a>
+    </div>
+    <p class="lp-note">Inscription en 2 minutes. Pas de pub, pas d'abonnement.</p>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="phone a"><img src="/img/s-accueil.webp" alt="" width="292" height="585"></div>
+    <div class="phone b"><img src="/img/s-chat.webp" alt="" width="292" height="585"></div>
+  </div>
 </div>
-<noscript><p class="body" style="padding:16px">Escale a besoin de JavaScript pour fonctionner.</p></noscript>
-<script type="module" src="/app.js"></script>
+
+<section>
+  <div class="wrap">
+    <h2 class="t">Comment ça marche</h2>
+    <p class="sub">Pas besoin d'être à l'aise avec les inconnus : on fait les présentations.</p>
+    <div class="steps3">
+      <div class="stp"><div class="n">1</div><h3>Dis-nous ce que tu aimes</h3><p>Concerts, escalade, brunchs, jeux de société… Choisis tes goûts, ou ajoute les tiens.</p></div>
+      <div class="stp"><div class="n">2</div><h3>Rencontre ton parrain</h3><p>On te présente les parrains qui partagent tes goûts. Écris-leur, ils sont là pour ça.</p></div>
+      <div class="stp"><div class="n">3</div><h3>Sors pour de vrai</h3><p>Un café, une sortie de groupe, un concert : le parrain t'emmène, et ton cercle grandit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div>
+      <h2 class="t">Des parrains vérifiés, qui te ressemblent</h2>
+      <p class="sub">Chaque parrain est un habitant qui a eu envie d'aider les nouveaux. On examine chaque candidature avant de la valider.</p>
+      <ul class="ticks">
+        <li>Les parrains qui partagent tes goûts apparaissent en premier</li>
+        <li>Une messagerie simple pour proposer un rendez-vous</li>
+        <li>Un bouton pour signaler un comportement, à tout moment</li>
+      </ul>
+    </div>
+    <div class="shot"><img src="/img/s-parrains.webp" alt="Liste des parrains d'Angers dans l'appli Escale" width="292" height="585" loading="lazy"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="shot"><img src="/img/s-partenaires.webp" alt="Demandes de partenaires dans l'appli Escale" width="292" height="585" loading="lazy"></div>
+    <div>
+      <h2 class="t">Trouve quelqu'un avec qui y aller</h2>
+      <p class="sub">Un club de go, une sortie kayak, un petit concert pas annoncé ? Publie une demande de partenaire : les membres de ta ville qui ont envie te rejoignent.</p>
+      <ul class="ticks">
+        <li>Pour tout ce qui ne passe pas dans les agendas</li>
+        <li>Choisis combien de personnes tu cherches</li>
+        <li>Rejoins aussi les sorties proposées par les parrains</li>
+      </ul>
+      <a class="btn btn-p" href="/app/">Je veux essayer</a>
+    </div>
+  </div>
+</section>
+
+<section id="parrain">
+  <div class="wrap">
+    <div class="parrain">
+      <h2 class="t">Deviens parrain fondateur</h2>
+      <p class="sub">Tu connais ta ville comme ta poche ? Escale cherche ses premiers parrains à Angers. Tu fais partie de l'aventure dès le début.</p>
+      <ul class="ticks">
+        <li>Badge « parrain vérifié » sur ton profil</li>
+        <li>Tu proposes des sorties quand tu veux, sans engagement</li>
+        <li>Tu rencontres des gens nouveaux, toi aussi</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-p" href="/app/">Je deviens parrain</a>
+        <a class="btn btn-s" href="mailto:monescaleville@gmail.com?subject=Parrain%20Escale">Poser une question</a>
+      </div>
+      <p class="lp-note" style="color:#e9d3df">Crée ton compte, puis clique sur « Devenir parrain » dans ton profil.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="t">Où on est</h2>
+    <p class="sub">On commence par Angers, et on s'étend petit à petit.</p>
+    <div class="lp-cities">
+      <div class="lp-city on"><b>Angers</b><span>Ville de lancement</span></div>
+      <div class="lp-city"><b>Lyon</b><span>Ouvert</span></div>
+      <div class="lp-city"><b>Paris</b><span>10e, 11e et 20e</span></div>
+      <div class="lp-city"><b>Nantes</b><span>Bientôt</span></div>
+      <div class="lp-city"><b>Bordeaux</b><span>Bientôt</span></div>
+      <div class="lp-city"><b>Lille</b><span>Bientôt</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:760px">
+    <h2 class="t">Questions fréquentes</h2>
+    <details class="faq"><summary>C'est vraiment gratuit ?</summary><p>Oui. Pas d'abonnement, pas de pub, pas de revente de tes données.</p></details>
+    <details class="faq"><summary>C'est une appli de rencontres amoureuses ?</summary><p>Non. Escale sert à se faire des amis et à découvrir sa ville. Les comportements déplacés peuvent être signalés et mènent à l'exclusion.</p></details>
+    <details class="faq"><summary>Qui sont les parrains ?</summary><p>Des habitants bénévoles qui ont envie d'accueillir les nouveaux. Chaque candidature est examinée par l'équipe avant d'être validée.</p></details>
+    <details class="faq"><summary>Comment ça se passe pour la sécurité ?</summary><p>Pour une première rencontre, on conseille toujours un lieu public. Tu peux signaler quelqu'un en un clic, et supprimer ton compte quand tu veux.</p></details>
+    <details class="faq"><summary>Il faut télécharger quelque chose ?</summary><p>Non, Escale s'ouvre dans ton navigateur, sur téléphone comme sur ordinateur.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2 class="t">Prêt·e à faire ton escale ?</h2>
+    <p class="sub" style="margin-inline:auto">Deux minutes pour créer ton compte, et quelqu'un t'attend déjà.</p>
+    <div class="ctas"><a class="btn btn-p" href="/app/">Créer mon compte</a><a class="btn btn-s" href="/demo/">Voir la démo</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Escale · <a href="mailto:monescaleville@gmail.com">monescaleville@gmail.com</a></span>
+    <nav><a href="/legal/cgu.html">Conditions</a><a href="/legal/confidentialite.html">Confidentialité</a><a href="/legal/mentions.html">Mentions légales</a></nav>
+  </div>
+</footer>
 </body>
 </html>

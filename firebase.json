@@ -10,8 +10,15 @@
       "source": "functions",
       "codebase": "default",
       "runtime": "nodejs22",
-      "ignore": ["node_modules", ".git", "*.log", "src"],
-      "predeploy": ["npm --prefix \"$RESOURCE_DIR\" run build"]
+      "ignore": [
+        "node_modules",
+        ".git",
+        "*.log",
+        "src"
+      ],
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
     }
   ],
   "hosting": {
@@ -25,6 +32,10 @@
       {
         "source": "/demo/**",
         "destination": "/demo/index.html"
+      },
+      {
+        "source": "/app/**",
+        "destination": "/app/index.html"
       },
       {
         "source": "**",
@@ -41,6 +52,13 @@
             "value": "no-cache"
           }
         ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/app",
+        "destination": "/app/",
+        "type": 301
       }
     ]
   },

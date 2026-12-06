@@ -75,7 +75,7 @@
 - **Une seule relance**, puis on arrête.
 - Envoie le **mardi, mercredi ou jeudi, entre 10 h et 12 h**.
 - Réponds aux réponses dans la journée.
-- **Avant d'envoyer :** vérifie que https://escale-ville.fr s'ouvre bien, et envoie depuis contact@escale-ville.fr.
+- **Avant d'envoyer :** vérifie que https://escale-ville.fr s'ouvre bien, et envoie depuis monescaleville@gmail.com.
 - **RGPD :** contacter une adresse pro publique pour une proposition en lien avec son activité est autorisé, à condition de se présenter clairement et de permettre de refuser (la ligne « stop »). Retire tout de suite de ta liste ceux qui disent non.
 
 ---

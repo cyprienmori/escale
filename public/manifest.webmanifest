@@ -3,7 +3,7 @@
   "short_name": "Escale",
   "description": "Nouvelle ville, nouvelles têtes.",
   "lang": "fr",
-  "start_url": "/",
+  "start_url": "/app/",
   "display": "standalone",
   "background_color": "#fff6f8",
   "theme_color": "#d6336c",
