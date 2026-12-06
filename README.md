@@ -2,7 +2,7 @@
 
 Appli mobile web (installable) branchée sur Firebase, projet `escale-app-2026`.
 
-- En ligne : https://escale-app-2026.web.app
+- En ligne : https://escale-ville.fr (aussi : https://escale-app-2026.web.app)
 - Code : `public/` (index.html, app.js, styles.css). Pas d'étape de build.
 - Règles de sécurité : `firestore.rules`.
 - Design system : `design-system/`. Prototype maquette : `prototype/index.html`.

@@ -40,7 +40,7 @@
 >
 > Et si tu préfères juste en parler à ta communauté, ce serait déjà énorme.
 >
-> L'appli est ici : https://escale-app-2026.web.app (il y a aussi une démo : https://escale-app-2026.web.app/demo/)
+> L'appli est ici : https://escale-ville.fr (il y a aussi une démo : https://escale-ville.fr/demo/)
 >
 > Je peux t'appeler 10 minutes ou te payer un café pour t'expliquer, comme tu préfères.
 >
@@ -64,7 +64,7 @@
 
 ## 4. Version message privé (Instagram / TikTok)
 
-> Hello [Prénom] ! Je lance Escale à Angers, une appli gratuite pour aider les nouveaux arrivants à rencontrer du monde via des parrains locaux 🙂 J'adore [détail perso] et je cherche mes premiers parrains fondateurs. Je peux t'en dire plus ? Démo ici : escale-app-2026.web.app/demo
+> Hello [Prénom] ! Je lance Escale à Angers, une appli gratuite pour aider les nouveaux arrivants à rencontrer du monde via des parrains locaux 🙂 J'adore [détail perso] et je cherche mes premiers parrains fondateurs. Je peux t'en dire plus ? Démo ici : escale-ville.fr/demo
 
 ---
 
@@ -75,7 +75,7 @@
 - **Une seule relance**, puis on arrête.
 - Envoie le **mardi, mercredi ou jeudi, entre 10 h et 12 h**.
 - Réponds aux réponses dans la journée.
-- **Avant d'envoyer :** remplis les pages légales (voir les « [à compléter] » dans `public/legal/`) et achète si possible un nom de domaine. Un lien en `.web.app` fait moins sérieux.
+- **Avant d'envoyer :** vérifie que https://escale-ville.fr s'ouvre bien, et envoie depuis contact@escale-ville.fr.
 - **RGPD :** contacter une adresse pro publique pour une proposition en lien avec son activité est autorisé, à condition de se présenter clairement et de permettre de refuser (la ligne « stop »). Retire tout de suite de ta liste ceux qui disent non.
 
 ---
