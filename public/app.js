@@ -31,6 +31,7 @@ const CITIES = [
   { id: 'nantes', name: 'Nantes', open: false },
   { id: 'bordeaux', name: 'Bordeaux', open: false },
   { id: 'lille', name: 'Lille', open: false },
+  { id: 'autre', name: 'Une autre ville', open: false, note: 'Dis-nous laquelle' },
 ];
 const GOUTS = {
   'Musique': ['Électro', 'Jazz', 'Rap français', 'Indie', 'Rock', 'Pop', 'Classique', 'Reggae', 'Metal', 'Chanson française', 'Concerts live', 'Festivals', 'Karaoké', 'Jouer d’un instrument'],
@@ -204,6 +205,7 @@ const busy = label => S.busy ? 'Un instant…' : label;
 const field = (id, label, type = 'text', extra = '') => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" value="${val(id)}" ${extra}></div>`;
 const TERMS_VERSION = '2026-12';
 const legalLinks = `<p class="small muted legal-links"><a href="/legal/cgu.html" target="_blank">Conditions</a> · <a href="/legal/confidentialite.html" target="_blank">Confidentialité</a> · <a href="/legal/mentions.html" target="_blank">Mentions légales</a></p>`;
+const waitName = () => S.ob.waitCity === 'autre' ? (S.f['wl-city'] || '').trim().replace(/\s+/g, ' ').slice(0, 40) : cityName(S.ob.waitCity);
 const steps = n => `<div class="steps" aria-label="Étape ${n} sur 4">${[1, 2, 3, 4].map(i => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
 
 function welcome() {
@@ -262,10 +264,12 @@ function pickCity() {
     <h1 class="h1">Ta nouvelle ville</h1>
     <div class="cities" role="group" aria-label="Villes">
       ${CITIES.map(c => `<button class="city" aria-pressed="${S.ob.city === c.id || S.ob.waitCity === c.id}" data-city="${c.id}">
-        <span><span class="body-strong">${c.name}</span><br><span class="small muted">${c.open ? (c.note || 'Ouvert') : 'Bientôt'}</span></span>
+        <span><span class="body-strong">${c.name}</span><br><span class="small muted">${c.open ? (c.note || 'Ouvert') : (c.note || 'Bientôt')}</span></span>
         <svg class="ico tick" viewBox="0 0 24 24" aria-hidden="true">${P.check}</svg></button>`).join('')}
     </div>
-    ${wait ? `<div class="hint-box"><p class="body-strong">Escale arrive bientôt à ${wait.name}.</p><p class="body">On te prévient en premier.</p></div>` : ''}
+    ${wait?.id === 'autre' ? `<div class="hint-box"><p class="body-strong">Escale veut ouvrir partout en France.</p><p class="body">Dis-nous ta ville : on te prévient dès qu'elle ouvre.</p>
+      <div class="field" style="margin-top:var(--space-3)"><label for="wl-city">Ta ville</label><input id="wl-city" type="text" maxlength="40" placeholder="Tours, Rennes, Bruxelles…" value="${val('wl-city')}"></div></div>`
+    : wait ? `<div class="hint-box"><p class="body-strong">Escale arrive bientôt à ${wait.name}.</p><p class="body">On te prévient en premier.</p></div>` : ''}
     ${errBox()}
   </div></main>
   <div class="foot">
@@ -329,7 +333,7 @@ function pickPhoto() {
 function waitDone() {
   return `<main><div class="empty">${art('')}
     <h1 class="h1">C'est noté !</h1>
-    <p class="body">Escale arrive bientôt à ${esc(cityName(S.ob.waitCity))}. On te prévient en premier.</p>
+    <p class="body">Escale arrive bientôt à ${esc(waitName())}. On te prévient en premier.</p>
   </div></main>
   <div class="foot"><button class="es-btn es-btn-secondary block" data-act="go" data-to="city">Choisir une autre ville</button>
     <button class="es-btn es-btn-ghost" data-act="logout">Me déconnecter</button></div>`;
@@ -941,8 +945,10 @@ app.addEventListener('click', e => {
       });
       else go({ screen: 'gouts' });
       break;
-    case 'waitlist': act(async () => {
-      await setDoc(doc(db, 'waitlist', uid), { city: cityName(S.ob.waitCity), name: S.user.displayName || '', createdAt: serverTimestamp() });
+    case 'waitlist':
+      if (waitName().length < 2) { S.err = 'Écris le nom de ta ville.'; render(); return; }
+      act(async () => {
+      await setDoc(doc(db, 'waitlist', uid), { city: waitName(), name: S.user.displayName || '', createdAt: serverTimestamp() });
       S.screen = 'wait';
     }); break;
     case 'gout-add': addCustomGout(); break;

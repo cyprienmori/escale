@@ -53,7 +53,7 @@
 >
 > Je m'appelle Cyprien, j'ai grandi près d'Angers, et je lance **Escale** : une appli gratuite pour aider les 20-35 ans qui arrivent en ville à se faire des amis, grâce à des « parrains » qui connaissent déjà le coin.
 >
-> L'idée m'est venue en voyant de plus en plus de jeunes s'isoler, souvent par peur du regard des autres. Les applis de rencontres parlent d'amour ; moi je crois que ce qui compte le plus, ce sont les amis.
+> L'idée m'est venue en voyant de plus en plus de jeunes s'isoler, souvent par peur du regard des autres. Les applis de rencontres parlent d'amour ; moi je crois que ce qui compte le plus, ce sont les amis. On démarre à Angers, et l'objectif est d'ouvrir Escale partout en France : les premiers parrains angevins seront les tout premiers de l'aventure.
 >
 > Je suis ton compte depuis un moment, et [phrase perso : un post précis, un lieu que tu as fait découvrir…]. Tu es exactement le genre de personne qui donne envie d'aimer Angers.
 >
