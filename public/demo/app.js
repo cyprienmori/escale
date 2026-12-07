@@ -783,7 +783,11 @@ async function sendMessage(cid, text) {
 onAuthStateChanged(auth, async u => {
   unsubAll(); hostWatch.clear();
   Object.assign(S, { user: u, me: null, isAdmin: false, view: null, convos: [], events: [], requests: [], news: [], parrains: [], messages: [], hosts: {}, pending: [], reports: [] });
-  if (!u) { S.ready = true; S.screen = 'welcome'; render(); return; }
+  if (!u) {
+    // Lien direct depuis la page d'accueil : /app/#inscription ou /app/#connexion (une seule fois).
+    const h = location.hash; if (h) history.replaceState(null, '', location.pathname);
+    S.ready = true; S.screen = h === '#inscription' ? 'signup' : h === '#connexion' ? 'login' : 'welcome'; render(); return;
+  }
   try { S.isAdmin = (await getDoc(doc(db, 'admins', u.uid))).exists(); } catch (e) { S.isAdmin = false; }
   let first = true;
   subs.me = onSnapshot(doc(db, 'users', u.uid), s => {
