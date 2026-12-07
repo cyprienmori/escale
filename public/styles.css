@@ -204,3 +204,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .legal-links{text-align:center}
 .danger-text{color:var(--danger)}
 .es-btn.danger-bg{background:var(--danger);color:#fff}
+
+/* Installation */
+.card.install{gap:var(--space-3)}
+.card.install .es-btn{justify-self:start}

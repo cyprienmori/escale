@@ -176,6 +176,27 @@ function resizePhoto(file) {
   });
 }
 
+/* ---------- Installation sur le téléphone ---------- */
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let installEvt = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; render(); });
+addEventListener('appinstalled', () => { installEvt = null; toast('Escale est installée !'); });
+if ('serviceWorker' in navigator && !location.pathname.startsWith('/demo/')) navigator.serviceWorker.register('/sw.js').catch(() => {});
+const canInstall = () => !isStandalone() && (installEvt || isIOS());
+function installCard(compact) {
+  if (!canInstall()) return '';
+  if (compact && localStorage.getItem('escale-install-hide')) return '';
+  const how = installEvt
+    ? `<button class="es-btn es-btn-primary sm" data-act="install">${ico('plus')}Installer Escale</button>`
+    : `<p class="small">Sur iPhone : touche <b>Partager</b> (le carré avec une flèche) en bas de Safari, puis <b>« Sur l'écran d'accueil »</b>.</p>`;
+  return `<section class="card install">
+    <div class="row"><img src="/icons/icon-192.png" alt="" width="44" height="44" style="border-radius:12px"><div class="grow"><p class="body-strong">Installe Escale sur ton téléphone</p>
+      <p class="small muted">Une icône sur ton écran d'accueil, en plein écran, comme une vraie appli.</p></div>
+      ${compact ? `<button class="iconbtn" data-act="install-hide" aria-label="Masquer">${ico('x')}</button>` : ''}</div>
+    ${how}</section>`;
+}
+
 /* ---------- Écrans : accueil & compte ---------- */
 const logo = `<div class="lockup"><svg aria-hidden="true"><use href="#mark"/></svg><span class="word">escale</span></div>`;
 const errBox = () => S.err ? `<p class="err" role="alert">${esc(S.err)}</p>` : '';
@@ -339,6 +360,7 @@ function accueil() {
   return `<main><div class="stack">
     <div class="row">${av({ ...me, id: S.user.uid }, 'sm')}<div class="grow"><p class="small muted">Salut ${esc(me.name)} !</p><h1 class="h1">${c} t'attend.</h1></div></div>
     ${meet}${hero}
+    ${installCard(true)}
     ${newsSection()}
     <section class="stack" style="gap:var(--space-3)">
       <div class="sectionhead"><h2 class="h2">Bientôt à ${c}</h2>
@@ -592,6 +614,7 @@ function profil() {
     ${parrainBox}
     ${S.isAdmin ? `<section class="card"><h2 class="h2">Équipe Escale</h2><p class="body muted">${S.pending.length} candidature${S.pending.length > 1 ? 's' : ''} à examiner, ${S.reports.length} signalement${S.reports.length > 1 ? 's' : ''}.</p>
       <button class="es-btn es-btn-secondary sm" data-act="view" data-type="admin" style="justify-self:start">Ouvrir l'espace équipe</button></section>` : ''}
+    ${installCard(false)}
     <section class="card"><h2 class="h2">Ta ville</h2><p class="body">${c}</p>
       <button class="es-btn es-btn-secondary sm" data-act="go" data-to="city" style="justify-self:start">Changer de ville</button></section>
     ${errBox()}
@@ -937,6 +960,10 @@ app.addEventListener('click', e => {
     case 'photo-del': act(() => updateDoc(doc(db, 'users', uid), { photo: '' })); break;
     case 'logout': unsubAll(); signOut(auth); S.f = {}; S.ob = { city: '', waitCity: '', gouts: [] }; break;
     case 'tab': S.view = null; unsub('messages'); S.f['g-search'] = ''; go({ tab: d.tab }); break;
+    case 'install':
+      if (installEvt) { const ev = installEvt; installEvt = null; ev.prompt(); ev.userChoice.finally(render); }
+      break;
+    case 'install-hide': localStorage.setItem('escale-install-hide', '1'); render(); break;
     case 'news-partner': {
       // Pré-remplit une demande de partenaire à partir d'une actu.
       const it = S.news[+d.i]; if (!it) return;

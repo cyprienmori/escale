@@ -6,6 +6,28 @@
 
 ---
 
+## 0. Phrases d'accroche
+
+À utiliser en **objet d'e-mail**, en **première phrase de message privé**, ou à proposer à l'influenceur pour **sa story / son post**.
+
+**Pour l'objet ou la première ligne (choisis-en une, change d'une personne à l'autre) :**
+- « Une appli pour se faire des potes à Angers, pas un date 🙂 »
+- « Et si tu aidais les nouveaux Angevins à se sentir chez eux ? »
+- « Tu connais Angers par cœur : ça te dirait de le faire découvrir ? »
+- « Je lance une appli angevine contre la solitude, gratuite, et je cherche mes premiers parrains »
+- « Arriver à Angers sans connaître personne, ça ne devrait plus exister »
+
+**La phrase qui résume Escale (pour une bio, un post, une story) :**
+> **Escale, c'est l'appli angevine pour se faire des amis quand on arrive en ville : des parrains du coin t'accueillent, te font découvrir leurs bons plans et te présentent du monde. Gratuit.**
+
+**Version très courte (story, slogan) :**
+> **Nouvelle ville, nouvelles têtes. 👋 escale-ville.fr**
+
+**Ce que l'influenceur peut dire à sa communauté (à lui proposer, il le réécrit à sa façon) :**
+> « Vous venez d'arriver à Angers et vous ne connaissez personne ? Ou vous êtes d'ici et vous adorez faire découvrir la ville ? Je vous présente Escale, une appli gratuite créée par un Angevin pour se faire des potes (pas des dates 😉). Je suis parrain dessus, venez me dire bonjour : escale-ville.fr »
+
+---
+
 ## 1. Qui contacter (par ordre de priorité)
 
 | Type | Pourquoi | Où les trouver |
@@ -25,11 +47,13 @@
 
 ## 2. Le premier e-mail
 
-**Objet :** Une appli pour aider les nouveaux Angevins, ça te parle ?
+**Objet :** Une appli pour se faire des potes à Angers, pas un date 🙂
 
 > Salut [Prénom],
 >
-> Je suis Cyprien, et je lance **Escale** à Angers : une appli gratuite qui aide les 20-35 ans qui viennent d'arriver en ville à rencontrer du monde, grâce à des « parrains » qui connaissent déjà le coin.
+> Je m'appelle Cyprien, j'ai grandi près d'Angers, et je lance **Escale** : une appli gratuite pour aider les 20-35 ans qui arrivent en ville à se faire des amis, grâce à des « parrains » qui connaissent déjà le coin.
+>
+> L'idée m'est venue en voyant de plus en plus de jeunes s'isoler, souvent par peur du regard des autres. Les applis de rencontres parlent d'amour ; moi je crois que ce qui compte le plus, ce sont les amis.
 >
 > Je suis ton compte depuis un moment, et [phrase perso : un post précis, un lieu que tu as fait découvrir…]. Tu es exactement le genre de personne qui donne envie d'aimer Angers.
 >
@@ -40,7 +64,7 @@
 >
 > Et si tu préfères juste en parler à ta communauté, ce serait déjà énorme.
 >
-> L'appli est ici : https://escale-ville.fr (il y a aussi une démo : https://escale-ville.fr/demo/)
+> Tout est expliqué ici : https://escale-ville.fr (et une démo : https://escale-ville.fr/demo/)
 >
 > Je peux t'appeler 10 minutes ou te payer un café pour t'expliquer, comme tu préfères.
 >
@@ -51,7 +75,7 @@
 
 ## 3. La relance (7 jours plus tard, une seule fois)
 
-**Objet :** Re : Une appli pour aider les nouveaux Angevins
+**Objet :** Re : Une appli pour se faire des potes à Angers, pas un date 🙂
 
 > Salut [Prénom],
 >
@@ -64,7 +88,7 @@
 
 ## 4. Version message privé (Instagram / TikTok)
 
-> Hello [Prénom] ! Je lance Escale à Angers, une appli gratuite pour aider les nouveaux arrivants à rencontrer du monde via des parrains locaux 🙂 J'adore [détail perso] et je cherche mes premiers parrains fondateurs. Je peux t'en dire plus ? Démo ici : escale-ville.fr/demo
+> Hello [Prénom] ! Je suis Cyprien, Angevin, et je lance Escale : une appli gratuite pour se faire des potes quand on arrive à Angers (pas des dates 😉), avec des parrains du coin. J'adore [détail perso] et je cherche mes premiers parrains fondateurs. Je peux t'en dire plus ? Tout est là : escale-ville.fr
 
 ---
 
