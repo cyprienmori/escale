@@ -19,7 +19,7 @@
 
 ## 3. Bio
 
-**Instagram (150 caractères max) :**
+**Instagram (150 caractères max — celle-ci en fait 132, emojis compris) :**
 ```
 Nouvelle ville, nouvelles têtes 👋
 Des parrains angevins pour te faire des potes (pas des dates 😉)
@@ -61,3 +61,18 @@ Un influenceur qui voit un compte vide ne répond pas. Publie au moins ces 6 pos
 - **Épingle** les posts 1, 2 et 3 en haut du profil.
 - Crée des **stories à la une** : « Le concept », « Parrains », « FAQ ».
 - Mets le lien Instagram/TikTok sur la page escale-ville.fr : envoie-moi les noms de comptes une fois créés, je l'ajoute.
+
+## 7. Visuels prêts à publier
+
+- `carrousel-1.jpg` à `carrousel-5.jpg` : post n°2 « Comment ça marche » (format 1080×1350, à publier ensemble en carrousel, dans l'ordre).
+- `post-amitie.jpg` : post n°5 « Pas une appli de rencontres ».
+
+Les captures viennent de la démo (personnages dessinés, prénoms fictifs) : ce sont des exemples d'écrans, pas de vrais membres.
+
+**Légende proposée pour le carrousel :**
+> Arrivé·e à Angers sans connaître personne ? 👋 Escale te présente des parrains angevins qui partagent tes goûts et t'emmènent découvrir la ville. Des potes, pas des dates 😉 Gratuit. Lien en bio 👆
+> #angers #nouveauxarrivants #sefairedesamis #angerssorties #angersmaville
+
+**Légende proposée pour le post amitié :**
+> On a des applis pour trouver l'amour, un job, un appart… mais pas pour se faire des amis quand on arrive dans une nouvelle ville. Escale, c'est ça. 💛 Et toi, tu as mis combien de temps à te faire des potes après un déménagement ? 👇
+> #amitié #angers #sefairedesamis #nouvellevie
