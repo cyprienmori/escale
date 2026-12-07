@@ -90,6 +90,18 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
   .parrain{padding:40px 24px}
   section{padding:52px 0}
 }
+.why{padding-top:56px}
+.why-card{max-width:760px;margin:0 auto;background:var(--surface-raised);border:1px solid var(--line);border-radius:28px;padding:44px 48px;position:relative}
+.why-card::before{content:"\201C";position:absolute;left:28px;top:-34px;font:800 120px/1 Georgia,serif;color:var(--framboise)}
+.why-k{font:700 13px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--framboise-text);margin:0 0 18px}
+.why blockquote{margin:0}
+.why blockquote p{font:500 20px/1.6 var(--font);margin:0 0 14px}
+.why blockquote strong{color:var(--framboise-text)}
+.why-sig{display:flex;align-items:center;gap:12px;margin-top:24px}
+.why-av{width:48px;height:48px;border-radius:50%;background:var(--framboise);color:var(--on-framboise);display:grid;place-items:center;font:800 20px/1 var(--font)}
+.why-sig b{display:block;font-size:17px}
+.why-sig div span{font-size:14px;color:var(--ink-muted)}
+@media (max-width:860px){.why-card{padding:36px 24px}.why blockquote p{font-size:18px}}
 </style>
 </head>
 <body>
@@ -120,6 +132,21 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}
     <div class="phone b"><img src="/img/s-chat.webp" alt="" width="292" height="585"></div>
   </div>
 </div>
+
+<section class="why" id="pourquoi">
+  <div class="wrap">
+    <div class="why-card">
+      <p class="why-k">Pourquoi Escale</p>
+      <blockquote>
+        <p>J'ai grandi près d'Angers, et j'ai toujours eu envie d'aider les gens, simplement, sans rien attendre en retour.</p>
+        <p>En y réfléchissant, j'ai pensé à tous ces jeunes qui s'isolent de plus en plus, souvent par peur du regard des autres. Et quand on arrive dans une ville où on ne connaît personne, c'est encore plus dur.</p>
+        <p>Les applis de rencontres existent, mais elles parlent surtout d'amour. Moi, je crois que ce qui compte le plus dans la vie, <strong>ce sont les amis.</strong></p>
+        <p>C'est pour ça que j'ai créé Escale. Et c'est pour ça qu'elle est gratuite.</p>
+      </blockquote>
+      <div class="why-sig"><span class="why-av" aria-hidden="true">C</span><div><b>Cyprien</b><span>Créateur d'Escale</span></div></div>
+    </div>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
