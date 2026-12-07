@@ -1,4 +1,15 @@
-# Vidéo « Pourquoi Escale » — 30 secondes, face caméra
+# Vidéo « Pourquoi Escale » — 30 secondes, toi + l'appli
+
+**Format conseillé : mélanger toi face caméra et l'écran de l'appli.** Ton visage crée la confiance (les 3 premières secondes et l'appel final), l'appli montre concrètement ce que c'est (le milieu).
+
+`demo-appli.mp4` : 33 s d'écran de l'appli, vertical 1080×1920, sans son (accueil → parrains → profil d'un parrain → message → demandes de partenaire). À découper dans CapCut et à placer pendant la partie « Escale ». Ce sont les données de la démo (personnages dessinés, prénoms fictifs).
+
+| Moment | À l'écran |
+|---|---|
+| 0-12 s (accroche + ton histoire) | **Toi**, face caméra, dehors à Angers |
+| 12-24 s (Escale) | **L'appli** (`demo-appli.mp4`), ta voix par-dessus. Ou toi en petit dans un coin (effet « incrustation » de CapCut) |
+| 24-32 s (l'appel) | **Toi** à nouveau, face caméra |
+
 
 ## Le texte (≈ 90 mots, environ 30-35 s en parlant naturellement)
 
