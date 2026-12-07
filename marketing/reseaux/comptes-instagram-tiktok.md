@@ -8,29 +8,28 @@
 
 ## 2. Nom d'utilisateur (essaie dans cet ordre, prends le même partout)
 
-1. `escale.angers`
-2. `escale_ville`
-3. `escaleville`
+1. `escale_ville`
+2. `escaleville`
+3. `escale.ville.fr`
 4. `escale.app.fr`
 
-`escale.angers` est le plus parlant pour le lancement ; quand tu ouvriras d'autres villes, tu pourras le renommer (Instagram et TikTok le permettent).
+Un nom **sans « angers »** : il colle au site (escale-ville.fr) et restera valable quand Escale ouvrira dans d'autres villes. C'est le **contenu** (les posts, les lieux, les hashtags) qui dit qu'on démarre à Angers.
 
-**Nom affiché :** `Escale · Se faire des potes à Angers`
+**Nom affiché :** `Escale · Se faire des potes`
 
 ## 3. Bio
 
-**Instagram (150 caractères max — celle-ci en fait 132, emojis compris) :**
+**Instagram (150 caractères max — celle-ci en fait 139, emojis compris) :**
 ```
 Nouvelle ville, nouvelles têtes 👋
-Des parrains angevins pour te faire des potes (pas des dates 😉)
-Gratuit · 20-35 ans
-👇 Rejoins-nous
+Des parrains locaux pour te faire des potes (pas des dates 😉)
+Gratuit · 20-35 ans · On démarre à Angers 📍
 ```
 Lien : `https://escale-ville.fr`
 
 **TikTok (80 caractères max) :**
 ```
-Se faire des potes à Angers 👋 Gratuit, sans date 😉
+Nouvelle ville ? Fais-toi des potes 👋 Gratuit · Départ Angers 📍
 ```
 Lien : `https://escale-ville.fr` (TikTok n'affiche les liens qu'à partir d'un certain nombre d'abonnés : en attendant, mets « escale-ville.fr » dans la bio).
 
@@ -70,7 +69,7 @@ Un influenceur qui voit un compte vide ne répond pas. Publie au moins ces 6 pos
 Les captures viennent de la démo (personnages dessinés, prénoms fictifs) : ce sont des exemples d'écrans, pas de vrais membres.
 
 **Légende proposée pour le carrousel :**
-> Arrivé·e à Angers sans connaître personne ? 👋 Escale te présente des parrains angevins qui partagent tes goûts et t'emmènent découvrir la ville. Des potes, pas des dates 😉 Gratuit. Lien en bio 👆
+> Nouvelle ville, et tu ne connais personne ? 👋 Escale te présente des parrains qui vivent déjà là, partagent tes goûts et t'emmènent découvrir la ville. Des potes, pas des dates 😉 Gratuit. On démarre à Angers, et ensuite partout en France 🇫🇷 Lien en bio 👆
 > #angers #nouveauxarrivants #sefairedesamis #angerssorties #angersmaville
 
 **Légende proposée pour le post amitié :**
