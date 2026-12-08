@@ -88,7 +88,7 @@ Si quelqu'un demande en commentaire « tu copies Meta ? » : « Pas du tout, leu
 3. Comparatif, la ligne « Moi » arrive en décalé (c'est là que ça fait rire) :
    - L'équipe : Eux → des milliers d'ingénieurs / Moi → Moi. Tout seul. 🙋
    - Le budget : Eux → des milliards / Moi → le prix d'un kebab 🥙
-   - Le QG : Eux → la Californie 🌴 / Moi → ma chambre, près d'Angers
+   - Le QG : Eux → la Californie 🌴 / Moi → le Maine-et-Loire 🌧️
    - La sortie : Eux → 27 avril 2027 / Moi → déjà en ligne 😌
 4. « Bref. Ils ont l'argent. J'ai l'avance. 😎 »
 5. L'appli : « Une appli pour découvrir ta ville… / …avec quelqu'un du coin 🫶 / Tu lui écris… et vous sortez »
