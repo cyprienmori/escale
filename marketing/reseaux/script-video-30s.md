@@ -80,3 +80,19 @@ Déroulé : « Meta prépare une appli pour qu'on se voie en vrai. » → « Sor
 > #angers #meta #sefairedesamis #startup #angersmaville
 
 Si quelqu'un demande en commentaire « tu copies Meta ? » : « Pas du tout, leur appli c'est pour trouver des événements avec tes amis. Escale, c'est pour te faire des amis quand tu arrives dans une ville où tu ne connais personne 🙂 »
+
+# Vidéo « Meta vs moi » — version humour (video-meta-drole.mp4, 35 s)
+
+1. L'info : « Meta développe une nouvelle application conçue pour se retrouver dans la vraie vie. "IRL" dès le 27 avril 2027 » (source : Shades)
+2. « Moi aussi j'en ai fait une. Petit comparatif honnête 🧐 »
+3. Comparatif, la ligne « Moi » arrive en décalé (c'est là que ça fait rire) :
+   - L'équipe : Eux → des milliers d'ingénieurs / Moi → Moi. Tout seul. 🙋
+   - Le budget : Eux → des milliards / Moi → le prix d'un kebab 🥙
+   - Le QG : Eux → la Californie 🌴 / Moi → ma chambre, près d'Angers
+   - La sortie : Eux → 27 avril 2027 / Moi → déjà en ligne 😌
+4. « Bref. Ils ont l'argent. J'ai l'avance. 😎 »
+5. L'appli : « Une appli pour découvrir ta ville… / …avec quelqu'un du coin 🫶 / Tu lui écris… et vous sortez »
+6. « Gratuit. Sans pub. Made in France 🇫🇷 » → logo
+
+Son : un son tendance un peu dramatique ou comique (style « face-off », musique de boxe, ou son de suspense), coupé sur chaque chute.
+Règle : on se compare, on ne dit jamais que Meta a copié. Pas de logo Meta, pas de photo de Zuckerberg (droit à l'image).
