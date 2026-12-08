@@ -23,14 +23,16 @@ Un nom **sans « angers »** : il colle au site (escale-ville.fr) et restera val
 ```
 Nouvelle ville, nouvelles têtes 👋
 Des parrains locaux pour te faire des potes (pas des dates 😉)
-Gratuit · 20-35 ans · On démarre à Angers 📍
+Gratuit · 20-35 ans · Made in France 🇫🇷
 ```
+(Variante si tu préfères garder la ville : « Gratuit · 20-35 ans · On démarre à Angers 📍 ».)
 Lien : `https://escale-ville.fr`
 
 **TikTok (80 caractères max) :**
 ```
-Nouvelle ville ? Fais-toi des potes 👋 Gratuit · Départ Angers 📍
+Nouvelle ville ? Fais-toi des potes 👋 Gratuit · Made in France 🇫🇷
 ```
+(68 caractères. Dans les vidéos TikTok, ajoute aussi le hashtag #madeinfrance à côté de #nouvelleville #demenagement.)
 Lien : `https://escale-ville.fr` (TikTok n'affiche les liens qu'à partir d'un certain nombre d'abonnés : en attendant, mets « escale-ville.fr » dans la bio).
 
 ## 4. Les 6 premiers posts (avant d'envoyer le moindre DM)

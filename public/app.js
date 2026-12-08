@@ -213,6 +213,7 @@ function welcome() {
     ${logo}${art()}
     <h1 class="display">Nouvelle ville, nouvelles têtes.</h1>
     <p class="body muted">Des parrains qui vivent déjà dans ta ville t'aident à rencontrer du monde. Angers, Lyon et Paris pour commencer.</p>
+    <p class="small muted">Gratuit · Made in France <span class="fr-flag" aria-hidden="true"></span></p>
     <p class="punch">Les autres applis t'aident à sortir avec tes amis.<br><strong>Escale t'aide à t'en faire.</strong></p>
   </div></main>
   <div class="foot">
@@ -370,12 +371,12 @@ function accueil() {
     <section class="stack" style="gap:var(--space-3)">
       <div class="sectionhead"><h2 class="h2">Bientôt à ${c}</h2>
         ${me.role === 'parrain' ? `<button class="es-btn es-btn-ghost sm" data-act="view" data-type="event-new">${ico('plus')}Proposer</button>` : ''}</div>
-      ${evs.length ? evs.map(eventCard).join('') : `<p class="body muted">Pas encore de sortie prévue. Les parrains en proposent chaque semaine.</p>`}
+      ${evs.length ? `<div class="cards">${evs.map(eventCard).join('')}</div>` : `<p class="body muted">Pas encore de sortie prévue. Les parrains en proposent chaque semaine.</p>`}
     </section>
     <section class="stack" style="gap:var(--space-3)">
       <div class="sectionhead"><h2 class="h2">Ils cherchent un partenaire</h2><button class="es-btn es-btn-ghost sm" data-act="tab" data-tab="partenaires">Tout voir</button></div>
       ${(() => { const rs = openRequests().filter(r => r.authorId !== S.user.uid).sort((a, b) => (b.gout && has(S.me.gouts || [], b.gout) ? 1 : 0) - (a.gout && has(S.me.gouts || [], a.gout) ? 1 : 0)).slice(0, 2);
-        return rs.length ? rs.map(requestCard).join('') : `<div class="hint-box"><p class="body">Une expo confidentielle, un club de go, une sortie kayak ? Publie une demande et trouve quelqu'un avec qui y aller.</p>
+        return rs.length ? `<div class="cards">${rs.map(requestCard).join('')}</div>` : `<div class="hint-box"><p class="body">Une expo confidentielle, un club de go, une sortie kayak ? Publie une demande et trouve quelqu'un avec qui y aller.</p>
           <button class="es-btn es-btn-primary sm" data-act="view" data-type="request-new" style="margin-top:var(--space-3)">${ico('plus')}Publier une demande</button></div>`; })()}
     </section>
   </div></main>`;
@@ -457,9 +458,9 @@ function requestsList() {
     <div><h1 class="h1">Partenaires à ${c}</h1><p class="body muted">Pour tout ce qui ne passe pas dans les agendas : trouve quelqu'un avec qui y aller.</p></div>
     <button class="es-btn es-btn-primary" data-act="view" data-type="request-new" style="justify-self:start">${ico('plus')}Publier une demande</button>
     ${others.length ? `<div class="scroller-x" role="group" aria-label="Filtrer">${fchip('toutes', 'Toutes')}${fchip('gouts', 'Mes goûts')}${pool.map(g => fchip(g, g)).join('')}</div>` : ''}
-    ${shown.length ? shown.map(requestCard).join('') : others.length ? '<p class="body muted">Aucune demande avec ce filtre pour l’instant.</p>'
+    ${shown.length ? `<div class="cards">${shown.map(requestCard).join('')}</div>` : others.length ? '<p class="body muted">Aucune demande avec ce filtre pour l’instant.</p>'
       : `<div class="empty">${art('')}<h2 class="h2">Pas encore de demande</h2><p class="body muted">Sois le premier ou la première : publie ce que tu as envie de faire.</p></div>`}
-    ${mine.length ? `<section class="stack" style="gap:var(--space-3)"><h2 class="h2">Tes demandes</h2>${mine.map(requestCard).join('')}</section>` : ''}
+    ${mine.length ? `<section class="stack" style="gap:var(--space-3)"><h2 class="h2">Tes demandes</h2><div class="cards">${mine.map(requestCard).join('')}</div></section>` : ''}
   </div></main>`;
 }
 function requestNew() {
@@ -512,14 +513,14 @@ function parrainsList() {
   return `<main><div class="stack" style="gap:var(--space-4)">
     <div><h1 class="h1">${S.me.role === 'parrain' ? 'Les parrains' : 'Tes parrains'}</h1><p class="body muted">Ils vivent à ${c} et ont envie de te faire découvrir leur ville.</p></div>
     ${all.length ? `<div class="scroller-x" role="group" aria-label="Filtrer par goût">${fchip('tous', 'Tous')}${fchip('commun', 'En commun')}${mine.concat(rest).map(g => fchip(g, g)).join('')}</div>` : ''}
-    ${ps.length ? ps.map(p => `<button class="card" style="padding:0;overflow:hidden;gap:0" data-act="view" data-type="parrain" data-id="${p.id}">
+    ${ps.length ? '<div class="cards cards-3">' + ps.map(p => `<button class="card" style="padding:0;overflow:hidden;gap:0" data-act="view" data-type="parrain" data-id="${p.id}">
       <div class="photo-card" style="border-radius:0">${safePhoto(p.photo) ? `<img src="${safePhoto(p.photo)}" alt="">` : av(p)}</div>
       <div style="padding:var(--space-4);display:grid;gap:var(--space-2)">
         <div class="row"><p class="h2 grow">${esc(p.name)}</p>${verif}</div>
         ${p.bio ? `<p class="body muted">${esc(p.bio.length > 120 ? p.bio.slice(0, 117) + '…' : p.bio)}</p>` : ''}
         ${p.cm.length ? `<div class="chips">${p.cm.slice(0, 4).map(g => `<span class="es-chip mini ro" aria-pressed="true">${esc(g)}</span>`).join('')}${p.cm.length > 4 ? `<span class="small muted" style="align-self:center">+${p.cm.length - 4}</span>` : ''}</div>`
           : `<p class="small muted">Pas encore de goût en commun</p>`}
-      </div></button>`).join('')
+      </div></button>`).join('') + '</div>'
     : all.length ? `<p class="body muted">Aucun parrain avec ce goût pour l'instant.</p>`
     : `<div class="empty">${art('')}<h2 class="h2">Les premiers parrains arrivent</h2><p class="body muted">On vérifie chaque parrain avant de te le présenter. Repasse vite !</p></div>`}
     ${S.me.role !== 'parrain' ? `<div class="card"><h2 class="h2">Tu connais déjà bien ${c} ?</h2><p class="body muted">Deviens parrain à ton tour.</p>
@@ -706,6 +707,7 @@ function render() {
   const mainEl = app.querySelector('main'), scrolled = mainEl?.scrollTop || 0, key = S.screen + S.tab + JSON.stringify(v), sameView = render.key === key;
   const sx = app.querySelector('.scroller-x')?.scrollLeft || 0;
   app.style.gridTemplateRows = rows;
+  app.className = S.screen !== 'app' ? 'v-ob' : v?.type === 'chat' ? 'v-chat' : v?.type === 'admin' ? 'v-admin' : v ? 'v-sub' : 'v-tabs';
   app.innerHTML = html + (S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : '');
   app.querySelectorAll('form.contents').forEach(f => { f.style.display = 'contents'; });
   const sc = document.getElementById('scroller');
