@@ -64,3 +64,19 @@ Déroulé :
 **Légende :**
 > Nouvelle ville, et personne à qui écrire ? 👋 Escale te présente des parrains du coin qui partagent tes goûts. Des potes, pas des dates 😉 Gratuit. On démarre à Angers, et ensuite partout en France 🇫🇷 Lien en bio.
 > #angers #sefairedesamis #nouveauxarrivants #angersmaville #nouvellevie
+
+---
+
+# Vidéo « Meta vs un Angevin » (surfe sur l'actu)
+
+`video-meta.mp4` : 29 s, vertical, sans son (ajoute une musique tendance, idéalement un son « dramatique » ou « petit vs grand »).
+
+Déroulé : « Meta prépare une appli pour qu'on se voie en vrai. » → « Sortie annoncée pour 2027. » → « Moi, je suis juste un Angevin… » → « …et la mienne est déjà en ligne. 😌 » → l'appli : « Pas pour sortir avec tes amis… / …pour t'en faire 🫶 / Un parrain du coin t'accueille / Tu lui écris… et vous sortez » → « Gratuit. Sans pub. Fait à Angers. » → logo + escale-ville.fr.
+
+**Règle d'or :** on ne dit jamais que Meta a copié ou volé l'idée (c'est faux et risqué). On compare, avec humour. Pas de logo Meta dans la vidéo.
+
+**Légende :**
+> Meta prépare son appli pour qu'on se voie en vrai (sortie annoncée en 2027). Moi, j'en ai fait une à Angers pour se faire des potes quand on arrive en ville, et elle est déjà en ligne 😌 Gratuit, sans pub. Lien en bio.
+> #angers #meta #sefairedesamis #startup #angersmaville
+
+Si quelqu'un demande en commentaire « tu copies Meta ? » : « Pas du tout, leur appli c'est pour trouver des événements avec tes amis. Escale, c'est pour te faire des amis quand tu arrives dans une ville où tu ne connais personne 🙂 »
