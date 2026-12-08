@@ -43,3 +43,24 @@
 > J'ai grandi près d'Angers, et j'en avais marre de voir des gens seuls alors qu'il y a tellement à partager ici. Alors j'ai créé Escale 💛 Des potes, pas des dates. Gratuit. On démarre à Angers, et demain partout en France 🇫🇷
 > Tu connais Angers par cœur ? Deviens parrain fondateur 👉 lien en bio
 > #angers #sefairedesamis #nouveauxarrivants #angersmaville #projet
+
+---
+
+# Variante sans visage (recommandée si tu préfères rester dans l'ombre)
+
+`video-sans-visage.mp4` : 30 s, vertical 1080×1920, **sans son** — ajoute une musique tendance directement dans Instagram / TikTok (ça aide aussi la vidéo à être mise en avant).
+
+Déroulé :
+1. « Tu viens d'arriver dans une nouvelle ville… »
+2. « …et tu ne connais personne ? 😶 »
+3. L'appli + « Un parrain du coin t'attend »
+4. Les parrains + « Il partage tes goûts »
+5. Un profil + « Vérifié, et il adore sa ville »
+6. Un message + « Tu lui écris… et vous sortez »
+7. Les demandes + « Ou trouve quelqu'un avec qui y aller »
+8. « Les autres applis t'aident à sortir avec tes amis. Escale t'aide à t'en faire. »
+9. Logo, « Des potes, pas des dates 😉 · Gratuit · On démarre à Angers », escale-ville.fr
+
+**Légende :**
+> Nouvelle ville, et personne à qui écrire ? 👋 Escale te présente des parrains du coin qui partagent tes goûts. Des potes, pas des dates 😉 Gratuit. On démarre à Angers, et ensuite partout en France 🇫🇷 Lien en bio.
+> #angers #sefairedesamis #nouveauxarrivants #angersmaville #nouvellevie
