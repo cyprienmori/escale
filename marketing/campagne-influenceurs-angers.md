@@ -17,6 +17,11 @@
 - « Je lance une appli angevine contre la solitude, gratuite, et je cherche mes premiers parrains »
 - « Arriver à Angers sans connaître personne, ça ne devrait plus exister »
 
+**La phrase qui fait la différence (face aux applis d'événements, y compris celle que Meta prépare) :**
+> **Les autres applis t'aident à sortir avec tes amis. Escale t'aide à t'en faire.**
+
+À utiliser dans les e-mails, les posts, la vidéo. Inutile de citer Meta ou une autre marque : la phrase suffit, et on reste positif.
+
 **La phrase qui résume Escale (pour une bio, un post, une story) :**
 > **Escale, c'est l'appli angevine pour se faire des amis quand on arrive en ville : des parrains du coin t'accueillent, te font découvrir leurs bons plans et te présentent du monde. Gratuit.**
 
@@ -52,6 +57,8 @@
 > Salut [Prénom],
 >
 > Je m'appelle Cyprien, j'ai grandi près d'Angers, et je lance **Escale** : une appli gratuite pour aider les 20-35 ans qui arrivent en ville à se faire des amis, grâce à des « parrains » qui connaissent déjà le coin.
+>
+> Les autres applis t'aident à sortir avec tes amis ; Escale t'aide à t'en faire.
 >
 > L'idée m'est venue en voyant de plus en plus de jeunes s'isoler, souvent par peur du regard des autres. Les applis de rencontres parlent d'amour ; moi je crois que ce qui compte le plus, ce sont les amis. On démarre à Angers, et l'objectif est d'ouvrir Escale partout en France : les premiers parrains angevins seront les tout premiers de l'aventure.
 >
