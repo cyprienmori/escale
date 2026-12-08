@@ -67,11 +67,11 @@ Déroulé :
 
 ---
 
-# Vidéo « Meta vs un Angevin » (surfe sur l'actu)
+# Vidéo « Meta vs un Français » (surfe sur l'actu)
 
 `video-meta.mp4` : 29 s, vertical, sans son (ajoute une musique tendance, idéalement un son « dramatique » ou « petit vs grand »).
 
-Déroulé : « Meta prépare une appli pour qu'on se voie en vrai. » → « Sortie annoncée pour 2027. » → « Moi, je suis juste un Angevin… » → « …et la mienne est déjà en ligne. 😌 » → l'appli : « Pas pour sortir avec tes amis… / …pour t'en faire 🫶 / Un parrain du coin t'accueille / Tu lui écris… et vous sortez » → « Gratuit. Sans pub. Fait à Angers. » → logo + escale-ville.fr.
+Déroulé : « Meta prépare une appli pour qu'on se voie en vrai. » → « Sortie annoncée pour 2027. » → « Moi, je suis juste un Français… » → « …et la mienne est déjà en ligne. 😌 » → l'appli : « Pas pour sortir avec tes amis… / …pour t'en faire 🫶 / Un parrain du coin t'accueille / Tu lui écris… et vous sortez » → « Gratuit. Sans pub. Made in France 🇫🇷. » → logo + escale-ville.fr.
 
 **Règle d'or :** on ne dit jamais que Meta a copié ou volé l'idée (c'est faux et risqué). On compare, avec humour. Pas de logo Meta dans la vidéo.
 
