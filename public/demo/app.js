@@ -213,6 +213,7 @@ function welcome() {
     ${logo}${art()}
     <h1 class="display">Nouvelle ville, nouvelles têtes.</h1>
     <p class="body muted">Des parrains qui vivent déjà dans ta ville t'aident à rencontrer du monde. Angers, Lyon et Paris pour commencer.</p>
+    <p class="punch">Les autres applis t'aident à sortir avec tes amis.<br><strong>Escale t'aide à t'en faire.</strong></p>
   </div></main>
   <div class="foot">
     <button class="es-btn es-btn-primary block" data-act="go" data-to="signup">Créer mon compte</button>
